@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bidlisiw · PSHS-CVC Batch 2007 Yearbook</title>
-<meta name="yb-build" content="20261126-1518-aabcd31">
+<meta name="yb-build" content="20261223-0700-1570d09">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -50,7 +50,10 @@ a{color:inherit}
 @keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
 #bg{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;perspective-origin:50% 50%;opacity:0;transition:opacity 1.6s ease}
 #bg.on{opacity:1}
+#dome{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity 1.6s ease}
 .wall{position:absolute;inset:0;transform-style:preserve-3d}
+.wall .wg{transition:opacity 1.6s ease}
+.wall.domed .wg{opacity:0!important;transition:none}
 .wall .tile{left:50%;top:50%;transform-origin:0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .wg{position:absolute;left:50%;top:50%;transform-origin:0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
  background-image:linear-gradient(#0a1024,rgba(10,16,36,0) 22%,rgba(10,16,36,0) 78%,#0a1024),
@@ -463,6 +466,10 @@ ol.tac li .playbtn{font-size:.85em}
 .fgrid .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .txt.fillg{justify-content:space-evenly}
 .txt.fillg .fgrid{flex:1;align-content:space-evenly}
+/* the Graduates spread: twelve evenly spaced columns across both pages (no gap bunching them at the spine) */
+.book:not(.single) .pg.gpage.l{padding-left:3%;padding-right:0}
+.book:not(.single) .pg.gpage.r{padding-left:0;padding-right:3%}
+.book:not(.single) .pg.gpage .fgrid{column-gap:0}
 /* message page portrait */
 .gma{float:right;width:36%;margin:0 0 .5em .8em;border:2px solid var(--gilt);outline:1px solid rgba(168,123,46,.6);outline-offset:3px;box-shadow:0 8px 18px rgba(42,26,18,.35)}
 /* dividers */
@@ -630,6 +637,96 @@ ol.tac li .playbtn{font-size:.85em}
 .gcap{flex:0 0 auto;text-align:center;padding-top:.7em;line-height:1.15}
 .gcap b{display:block;font-family:var(--f-display);font-weight:700;font-size:1.2em;color:var(--crimson);letter-spacing:.02em}
 .gcap small{display:block;margin-top:.2em;font-family:var(--f-label);font-size:.7em;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+/* in memoriam: a batchmate who has passed. A black ribbon on the portrait, the two dates under the name, a lit candle on the facing page */
+.pframe .mribbon{position:absolute;z-index:3;top:-1.05em;right:1.3em;width:3.2em;height:auto;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.gcap.inmem em{display:block;font-style:normal;font-family:var(--f-label);font-weight:700;font-size:.66em;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);margin:.25em 0 .5em}
+.gcap.inmem .mdates{color:var(--ink-soft);letter-spacing:.14em;margin-top:.35em}
+.memblk{margin-top:auto;padding:.9em 0 .5em;display:flex;flex-direction:column;align-items:center;gap:.3em;text-align:center;border-top:1px solid rgba(168,123,46,.45)}
+.memblk b{font-family:var(--f-label);font-weight:700;font-size:.72em;letter-spacing:.3em;text-transform:uppercase;color:var(--crimson);margin-top:.5em}
+.memblk span{font-style:italic;color:var(--ink-soft);font-size:.95em}
+.mcandle{position:relative;display:block;width:2.5em;margin-top:1em}
+.mcandle svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.mcandle .mglow{position:absolute;left:50%;top:22%;width:5em;height:5em;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,80,.5),rgba(255,190,80,.16) 38%,rgba(255,190,80,0) 68%);animation:mglow 3.2s ease-in-out infinite}
+.mcandle .mflame{fill:#f2a022;transform-box:fill-box;transform-origin:50% 100%;animation:mflick 2.8s ease-in-out infinite}
+.mcandle .mcore{fill:#fff3c4;transform-box:fill-box;transform-origin:50% 100%;animation:mflick 2.8s ease-in-out infinite reverse}
+.mcandle .mwick{fill:#3a2a20}
+.mcandle .mwax{fill:#f6eeda;stroke:rgba(168,123,46,.85);stroke-width:.7}
+@keyframes mflick{0%,100%{transform:scale(1,1) skewX(0)}28%{transform:scale(.93,1.07) skewX(-3deg)}55%{transform:scale(1.05,.95) skewX(2.5deg)}80%{transform:scale(.97,1.04) skewX(-1.5deg)}}
+@keyframes mglow{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.mcandle .mflame,.mcandle .mcore,.mcandle .mglow{animation:none}}
+/* arriving at the page. Before the reader is there (body.vigil) the pieces wait; the candle waits unlit (body.lit) under the leaf */
+.mcandle{isolation:isolate}
+.memblk{position:relative;isolation:isolate}
+/* the warm light the candle throws on the paper (drawn inside the block, so it never changes how the page is laid out) */
+.memblk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 78% at 50% 34%,rgba(255,186,96,.3),rgba(255,186,96,.1) 45%,rgba(255,186,96,0) 72%);opacity:0}
+.mcandle .msmoke{fill:none;stroke:rgba(110,100,92,.6);stroke-width:.7;stroke-linecap:round;stroke-dasharray:30 70;stroke-dashoffset:30;opacity:0}
+.mcandle .member{fill:#ff8f2e;opacity:0;transform-box:fill-box;transform-origin:center}
+.mcandle .member.mh{fill:rgba(255,150,60,.32)}
+.mcandle .mpool{fill:#ffd690;opacity:0}
+.mcandle .mfl{transform-box:fill-box;transform-origin:50% 100%}
+.mcandle .mmote{position:absolute;left:50%;top:16%;width:.2em;height:.2em;margin:-.1em 0 0 -.1em;border-radius:50%;background:radial-gradient(circle,#fff4cf,rgba(255,196,84,.85) 45%,rgba(255,196,84,0) 72%);opacity:0;--dx:1.2em}
+.mcandle .mmote:nth-of-type(3){--dx:-1.7em}.mcandle .mmote:nth-of-type(4){--dx:.5em}.mcandle .mmote:nth-of-type(5){--dx:-.8em}
+/* the pressed leaf, lying over the candle as if kept between these pages */
+.mleaf{position:absolute;left:50%;top:50%;width:10.5em;height:4.5em;margin:-2.25em 0 0 -5.4em;z-index:3;pointer-events:none}
+.mleaf svg,.mleaffly svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(-22deg)}
+.mleaf svg{filter:drop-shadow(1px 2px 1.5px rgba(70,40,15,.4))}
+body.leafgone .mleaf{visibility:hidden}
+#mwind{position:fixed;inset:0;z-index:40;pointer-events:none;perspective:1100px;overflow:hidden}
+#mwind .mleaffly{position:fixed;transform-style:preserve-3d;will-change:transform,filter,opacity;pointer-events:none}
+#mwind .mstreaks{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#mwind .mstreaks path{fill:none;stroke:rgba(255,238,212,.7);stroke-linecap:round;stroke-dasharray:15 85;stroke-dashoffset:15;opacity:0;animation:mstreak 1.8s cubic-bezier(.35,.1,.25,1) backwards}
+@keyframes mstreak{0%{stroke-dashoffset:15;opacity:0}14%{opacity:.85}75%{opacity:.55}100%{stroke-dashoffset:-100;opacity:0}}
+/* the portrait: the ribbon sways in the wind and settles, a light passes over the photo, then the words */
+.pframe .msweep{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;background:linear-gradient(112deg,rgba(255,238,196,0) 36%,rgba(255,238,196,.42) 50%,rgba(255,238,196,0) 64%);background-size:260% 100%;background-position:130% 0}
+.pframe .mribbon{transform-origin:50% 0}
+body:not(.vigil) .pframe .mribbon,body:not(.vigil) .gcap.inmem em,body:not(.vigil) .gcap.inmem .mdates{opacity:0;animation:none}
+body.vigil .vigil-in .pframe .mribbon{animation:mInRibbon 3.4s cubic-bezier(.3,.6,.4,1) 1s backwards}
+body.vigil .vigil-in .msweep{animation:mInSweep 2.8s ease 2s both}
+body.vigil .vigil-in .gcap.inmem em{animation:mInEm 1.6s ease 2.5s backwards}
+body.vigil .vigil-in .gcap.inmem .mdates{animation:mInFade 1.4s ease 3.2s backwards}
+/* the candle lights itself, slowly: the wick glows (0–2.6s), a thread of smoke, then a small blue flame that grows and warms to
+   gold (1.05–4.6s), its glow and the warm light on the paper; the words come last */
+body:not(.lit) .memblk b,body:not(.lit) .memblk span,body:not(.lit) .mcandle .mglow{opacity:0;animation:none}
+body:not(.lit) .mcandle .mfl{transform:scale(0)}
+body.lit .mcandle .member{animation:mEmber 2.7s ease forwards}
+body.lit .mcandle .msmoke{animation:msmoke 3s ease-out .25s forwards}
+body.lit .mcandle .mfl{animation:mCatch 3.5s cubic-bezier(.3,.55,.3,1) 1.05s backwards}
+body.lit .mcandle .mflame{animation:mflick 2.8s ease-in-out infinite,mBlue 3.5s ease 1.05s backwards}
+body.lit .mcandle .mcore{animation:mflick 2.8s ease-in-out infinite reverse,mBlueC 3.5s ease 1.05s backwards}
+body.lit .mcandle .mglow{animation:mInGlow 2.8s ease 1.8s backwards,mglow 3.2s ease-in-out 4.6s infinite}
+body.lit .memblk::before{opacity:1;animation:mInFade 4s ease 1.6s backwards}
+body.lit .mcandle .mpool{opacity:.55;animation:mInFade 2s ease 3.4s backwards}
+body.lit .memblk b{animation:mInFade 1.4s ease 3.7s backwards}
+body.lit .memblk span{animation:mInFade 1.4s ease 4.5s backwards}
+body.lit .mcandle .mmote{animation:mmote 7.5s ease-in 5.2s infinite}
+body.lit .mcandle .mmote:nth-of-type(3){animation-delay:7s;animation-duration:8.5s}
+body.lit .mcandle .mmote:nth-of-type(4){animation-delay:8.7s;animation-duration:7s}
+body.lit .mcandle .mmote:nth-of-type(5){animation-delay:10.6s;animation-duration:9s}
+@keyframes mEmber{0%{opacity:0;transform:scale(.4)}22%{opacity:1;transform:scale(1.25)}40%{opacity:.65;transform:scale(1)}58%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.8)}}
+@keyframes msmoke{0%{opacity:0;stroke-dashoffset:30}20%{opacity:.75}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes mCatch{0%{opacity:0;transform:scale(.05,.08)}6%{opacity:1}18%{transform:scale(.15,.2)}30%{transform:scale(.24,.36)}42%{transform:scale(.19,.3)}58%{transform:scale(.5,.62)}72%{transform:scale(.74,.86)}86%{transform:scale(1.06,1.12)}100%{opacity:1;transform:scale(1,1)}}
+@keyframes mBlue{0%,30%{fill:#8fb6ff}62%{fill:#f6b452}100%{fill:#f2a022}}
+@keyframes mBlueC{0%,30%{fill:#eef4ff}100%{fill:#fff3c4}}
+@keyframes mInSweep{0%{opacity:0;background-position:130% 0}18%{opacity:1}82%{opacity:1}100%{opacity:0;background-position:-30% 0}}
+@keyframes mInRibbon{0%{opacity:0;transform:translateY(-.9em) rotate(-10deg)}16%{opacity:1;transform:translateY(0) rotate(15deg)}34%{transform:rotate(-9deg)}52%{transform:rotate(6deg)}68%{transform:rotate(-3.5deg)}84%{transform:rotate(1.4deg)}100%{opacity:1;transform:none}}
+@keyframes mInEm{from{opacity:0;letter-spacing:.72em}to{opacity:1;letter-spacing:.34em}}
+@keyframes mInFade{from{opacity:0}to{opacity:1}}
+@keyframes mInGlow{from{opacity:0;transform:translate(-50%,-50%) scale(.15)}to{opacity:.75;transform:translate(-50%,-50%) scale(1)}}
+@keyframes mmote{0%{opacity:0;transform:translate(0,0) scale(.6)}10%{opacity:.95}65%{opacity:.55}100%{opacity:0;transform:translate(var(--dx),-9em) scale(1.1)}}
+/* the room goes quiet around her page */
+#room{transition:filter 1.8s ease}
+body.vigil #room{filter:brightness(.7)}
+body.vigil #bg.on{opacity:.26}
+body.vigil #float.on{opacity:.28}
+/* her floating portrait: a candle-coloured halo that breathes slowly, the black ribbon, and the words under it */
+.pf.mem{box-shadow:0 0 0 2px #f3e7c8,0 0 0 4px rgba(19,16,18,.95),0 0 24px 7px rgba(255,214,140,.42),0 10px 24px rgba(0,0,0,.6);animation:pfmem 4.4s ease-in-out infinite}
+.pf.mem:hover{box-shadow:0 0 0 2px #fff3d6,0 0 0 4px rgba(19,16,18,.95),0 0 40px 14px rgba(255,214,140,.75),0 10px 24px rgba(0,0,0,.6)}
+.pf.mem .mribbon{position:absolute;right:-8%;bottom:-12%;width:32%;height:auto;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+.pf.mem b{opacity:1;color:#f3e7c8}
+@keyframes pfmem{0%,100%{box-shadow:0 0 0 2px #f3e7c8,0 0 0 4px rgba(19,16,18,.95),0 0 22px 6px rgba(255,214,140,.34),0 10px 24px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 2px #f3e7c8,0 0 0 4px rgba(19,16,18,.95),0 0 40px 14px rgba(255,214,140,.7),0 10px 24px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){.pframe .mribbon,.gcap.inmem em,.gcap.inmem .mdates,.memblk b,.memblk span{opacity:1!important;animation:none!important}.mcandle .mfl{transform:none!important;animation:none!important}.mcandle .mglow{opacity:.85!important;animation:none!important}.mcandle .mmote,.mcandle .member,.mcandle .msmoke,.pframe .msweep,.pf.mem,.mcandle .mflame,.mcandle .mcore{animation:none!important}}
+.fgrid a.mem{position:relative}
+.fgrid a.mem .mribbon{position:absolute;left:calc(50% + .62em);top:1.38em;width:.66em;height:auto;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}   /* at the lower right of the round photo (2.38em across) */
 .facts.pfacts{flex:none;padding-top:.2em;margin-bottom:.6em}
 .chip.tlink{display:inline-flex;align-items:center;gap:.4em;background:var(--crimson);color:#fff4dc;border-color:var(--crimson)}
 .chip.tlink svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2}
@@ -756,6 +853,13 @@ const SFX=(()=>{
     open:t=>{noise(t,.6,{type:'lowpass',f:240,to:1800,vol:.06,a:.25,q:.5});tone(196,t+.3,.5,{vol:.03});tone(392,t+.32,.6,{vol:.02});},
     power:t=>{tone(55,t,.8,{to:150,vol:.1,a:.15});noise(t+.02,.2,{f:3200,vol:.03,q:.6});tone(1760,t+.34,.7,{vol:.035});},
     chime:t=>{tone(1046.5,t,1.5,{vol:.05});tone(1568,t+.01,1.1,{vol:.025});tone(2093,t+.02,.8,{vol:.012});},
+    /* in memoriam: a gust of wind with the dry rustle of a leaf lifting; a lighter breeze; the soft breath of a wick catching */
+    gust:t=>{noise(t,3.6,{f:240,to:820,vol:.07,q:.32,a:1.4});noise(t+.3,3,{type:'lowpass',f:520,to:220,vol:.05,q:.4,a:1.1});
+      for(let i=0;i<9;i++)noise(t+.55+i*.07+Math.random()*.05,.05+Math.random()*.04,{type:'highpass',f:2800+Math.random()*2200,vol:.01+Math.random()*.012,q:.7,a:.004});},
+    breeze:t=>{noise(t,2.4,{f:280,to:640,vol:.035,q:.32,a:1});},
+    catch:t=>{noise(t,1.1,{f:520,to:240,vol:.028,q:.45,a:.25});tone(196,t+.1,1.4,{vol:.012});},
+    /* one soft, low bell: arriving at a memorial page */
+    vigil:t=>{tone(392,t+.35,3.4,{vol:.04});tone(784,t+.36,2.6,{vol:.016});tone(1174.7,t+.37,1.9,{vol:.007});},
     whoosh:t=>{noise(t,.85,{f:3200,to:500,vol:.045,q:.7,a:.5});tone(130,t+.75,.24,{to:60,vol:.08});},
     ignite:t=>{noise(t,2.9,{type:'lowpass',f:110,to:950,vol:.075,a:1.5,q:.7});tone(55,t,2.7,{to:98,vol:.07,a:1.3});},
     revolve:t=>noise(t,2.9,{type:'bandpass',f:420,to:900,vol:.05,a:1.3,q:.5}),
@@ -764,6 +868,8 @@ const SFX=(()=>{
     section:t=>[523.25,659.25,783.99,1046.5].forEach((f,k)=>{tone(f,t+k*.075,.5,{vol:.05});tone(f*2,t+k*.075,.3,{vol:.012});}),
   };
   function fireStop(){if(!fire)return;clearTimeout(fire.t);try{fire.g.gain.setTargetAtTime(.0001,ctx.currentTime,.12);fire.sr.stop(ctx.currentTime+.5);}catch(_){}fire=null;}
+  /* the fire's level: its low roar and its crackles (raised so the embers can be heard alone in the dark, before the hymn) */
+  const FIRE_GAIN=.5,FIRE_CRACK=4;
   function fireSet(lv){
     lv=Math.max(0,Math.min(1,+lv||0));
     if(!ctx||!on){fireStop();return;}
@@ -771,15 +877,15 @@ const SFX=(()=>{
       if(lv<=.001)return;
       try{
         const sr=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
-        sr.buffer=buf();sr.loop=true;lp.type='lowpass';lp.frequency.value=520;lp.Q.value=.6;g.gain.value=.0001;
+        sr.buffer=buf();sr.loop=true;lp.type='lowpass';lp.frequency.value=640;lp.Q.value=.6;g.gain.value=.0001;
         sr.connect(lp);lp.connect(g);g.connect(out);sr.start();
         fire={sr,g,lv:0,t:0};
-        const tk=()=>{if(!fire)return;if(fire.lv>.02){const n=1+(Math.random()*3|0);for(let k=0;k<n;k++)crack(ctx.currentTime+.01+Math.random()*.12,fire.lv);}fire.t=setTimeout(tk,90+Math.random()*260);};
+        const tk=()=>{if(!fire)return;if(fire.lv>.02){const n=1+(Math.random()*3|0);for(let k=0;k<n;k++)crack(ctx.currentTime+.01+Math.random()*.12,fire.lv*FIRE_CRACK);}fire.t=setTimeout(tk,90+Math.random()*260);};
         fire.t=setTimeout(tk,120);
       }catch(_){fire=null;return;}
     }
     fire.lv=lv;
-    try{fire.g.gain.setTargetAtTime(Math.max(.0001,lv*.05),ctx.currentTime,.3);}catch(_){}
+    try{fire.g.gain.setTargetAtTime(Math.max(.0001,lv*FIRE_GAIN),ctx.currentTime,.3);}catch(_){}
     if(lv<=.001){const f=fire;setTimeout(()=>{if(fire===f&&f.lv<=.001)fireStop();},1600);}
   }
   let hyB=null,hyP=null,hy=null;const HY_VOL=.45,HY_DELAY=.35,DUCK=.5;
@@ -861,19 +967,19 @@ function loadThree(){
   return threeP;
 }
 function startTorch(host){
-  var W=host.clientWidth||420,H=host.clientHeight||640,stop=false,K=1,t0=null,OM=.17,flare=0,spinA=0,tiltA=0,G=1;
-  var renderer=new THREE.WebGLRenderer({antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(W,H);
+  var W=host.clientWidth||420,H=host.clientHeight||640,stop=false,K=1,t0=null,OM=.17,flare=0,spinA=0,tiltA=0,G=1,DOL=0,LOOK=0,EB=0;
+  var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});var CLR=1;
+  var PR0=Math.min(devicePixelRatio||1,1.25),PR=PR0,slow=0;renderer.setPixelRatio(PR);renderer.setSize(W,H);
   renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.localClippingEnabled=true;
   host.appendChild(renderer.domElement);
-  var scene=new THREE.Scene();scene.background=new THREE.Color(0x0d0907);scene.fog=new THREE.Fog(0x0d0907,14,32);
+  var scene=new THREE.Scene();renderer.setClearColor(0x0d0907,1);scene.fog=new THREE.Fog(0x0d0907,14,32);var FOV0=40,FOV1=40;
   var camera=new THREE.PerspectiveCamera(40,W/H,.1,60);
   var c=document.createElement('canvas');c.width=c.height=128;var cx=c.getContext('2d'),im=cx.createImageData(128,128);
   for(var i=0;i<im.data.length;i+=4){var v=110+Math.random()*145;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}
   cx.putImageData(im,0,0);
   var grain=new THREE.CanvasTexture(c);grain.wrapS=grain.wrapT=THREE.RepeatWrapping;grain.repeat.set(5,3);
-  scene.add(new THREE.HemisphereLight(0x3a4a7a,0x180d06,.5));
+  var hemi=new THREE.HemisphereLight(0x3a4a7a,0x180d06,.5);scene.add(hemi);var AT=[0,.24,.35,.47,.58,.66,.74,.86,.95,1,1];
   var rim=new THREE.DirectionalLight(0x7f9bff,.35);rim.position.set(-4,5,6);scene.add(rim);
   var fireLight=new THREE.PointLight(0xff7a2a,4,20,1.2);fireLight.position.set(0,1.8,0);
   fireLight.castShadow=true;fireLight.shadow.mapSize.set(512,512);fireLight.shadow.bias=-.002;fireLight.shadow.camera.near=.3;fireLight.shadow.camera.far=14;
@@ -884,9 +990,10 @@ function startTorch(host){
   var whiteMat=new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:.75,bumpMap:grain,bumpScale:.4,side:THREE.DoubleSide});
   function lin(h){return new THREE.Color(h).convertSRGBToLinear();}
   var BLUE=0x0152bf;
+  var BLUES=[];
   function mat(isBlue,planes){
     var m;
-    if(isBlue){m=new THREE.MeshStandardMaterial({color:lin(BLUE).multiplyScalar(.55),emissive:lin(BLUE).multiplyScalar(.5),roughness:.55,bumpMap:grain,bumpScale:.12,clippingPlanes:planes,clipShadows:true});m.toneMapped=false;}
+    if(isBlue){m=new THREE.MeshStandardMaterial({color:lin(BLUE).multiplyScalar(.55),emissive:lin(BLUE).multiplyScalar(.5),roughness:.55,bumpMap:grain,bumpScale:.12,clippingPlanes:planes,clipShadows:true});m.toneMapped=false;BLUES.push(m);}
     else{m=new THREE.MeshStandardMaterial({color:0x000000,roughness:.9,metalness:0,clippingPlanes:planes,clipShadows:true});}
     return m;}
   function Pl(axis,s,cen){var n=axis==='x'?new THREE.Vector3(s,0,0):new THREE.Vector3(0,0,s);return new THREE.Plane(n,-s*cen);}
@@ -917,10 +1024,10 @@ function startTorch(host){
     TU[k].set(Math.cos(ang)*rr,Math.sin(ang)*rr,hk,k?.3:.5);TS[k].set(Math.sin(t*1.7+k*1.3)*.12,Math.cos(t*1.4+k*2.1)*.12);}}
   var fireMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
     blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
-    uniforms:{uTime:{value:0},uFlare:{value:0},uInt:{value:1},uCam:{value:new THREE.Vector3()},uIn:{value:0},uT:{value:TU},uS:{value:TS}},
-    vertexShader:'varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    uniforms:{uTime:{value:0},uFlare:{value:0},uInt:{value:1},uCam:{value:new THREE.Vector3()},uIn:{value:0},uCut:{value:2},uT:{value:TU},uS:{value:TS}},
+    vertexShader:'varying vec3 vPos;varying vec4 vClip;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);vClip=gl_Position;}',
     fragmentShader:[
-    'precision highp float;uniform float uTime,uFlare,uInt,uIn;uniform vec3 uCam;uniform vec4 uT[8];uniform vec2 uS[8];varying vec3 vPos;',
+    'precision highp float;uniform float uTime,uFlare,uInt,uIn,uCut;varying vec4 vClip;uniform vec3 uCam;uniform vec4 uT[8];uniform vec2 uS[8];varying vec3 vPos;',
     '#define STEPS 30',
     'const vec3 B=vec3(.95,1.4,.95);',
     'float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
@@ -963,7 +1070,10 @@ function startTorch(host){
     '  }',
     ' }',
     ' col*=uInt*(1.+uFlare*.3);',
-    ' gl_FragColor=vec4(min(col,vec3(1.)),(1.-T)*.95);',
+    /* uCut: a height on the screen (0 bottom, 1 top) above which the fire thins away to nothing over the 40% below it, along a
+       line that wavers like flame (not a straight edge); 2 = no limit */
+    ' float fa=1.;if(uCut<1.7){vec2 sp=vClip.xy/vClip.w;float sy=sp.y*.5+.5+(noise(vec3(sp.x*3.,sp.y*2.5-uTime*1.3,uTime*.4))-.5)*.3;fa=1.-smoothstep(uCut-.4,uCut,sy);}',
+    ' gl_FragColor=vec4(min(col,vec3(1.))*fa,(1.-T)*.95*fa);',
     '}'].join('\n')});
   var fire=new THREE.Mesh(new THREE.BoxGeometry(1.9,BH,1.9),fireMat);fire.renderOrder=2;scene.add(fire);
   var bc=document.createElement('canvas');bc.width=bc.height=128;var bx=bc.getContext('2d'),bg=bx.createRadialGradient(64,64,0,64,64,64);
@@ -973,39 +1083,59 @@ function startTorch(host){
   var MAXE=160,ep=new Float32Array(MAXE*3),ea=new Float32Array(MAXE),es=new Float32Array(MAXE),E=[];
   for(var i2=0;i2<MAXE;i2++){E.push({on:false,v:new THREE.Vector3(),age:0,life:1,ph:0});ep[i2*3+1]=-50;}
   var eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(ep,3));eg.setAttribute('aA',new THREE.BufferAttribute(ea,1));eg.setAttribute('aS',new THREE.BufferAttribute(es,1));
-  var emMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uScale:{value:600}},
+  var emMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+    /* added light only: the canvas's own alpha is left alone, so an ember glows over the room behind without a dark disc around it */
+    blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,
+    uniforms:{uScale:{value:600}},
     vertexShader:'attribute float aA,aS;uniform float uScale;varying float vA;void main(){vA=aA;vec4 m=modelViewMatrix*vec4(position,1.);gl_PointSize=min(aS*uScale/-m.z,26.);gl_Position=projectionMatrix*m;}',
     fragmentShader:'varying float vA;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float g=pow(1.-r,2.2);gl_FragColor=vec4(mix(vec3(1.,.28,.03),vec3(1.,.8,.4),g*g)*g*vA*1.7,1.);}'});
   var pts=new THREE.Points(eg,emMat);pts.frustumCulled=false;scene.add(pts);
   function ember(n){for(var k=0;k<n;k++){for(var i=0;i<MAXE;i++){if(!E[i].on){var e=E[i];e.on=true;e.age=0;e.life=2.5+Math.random()*3.5;e.ph=Math.random()*6.28;
     ep[i*3]=(Math.random()-.5)*.6*S;ep[i*3+1]=FY+(.3+Math.random()*.9)*S;ep[i*3+2]=(Math.random()-.5)*.6*S;
-    e.v.set((Math.random()-.5)*.3,(.35+Math.random()*.5)*Math.sqrt(S),(Math.random()-.5)*.3);es[i]=.025+Math.random()*.03;break;}}}}
+    e.v.set((Math.random()-.5)*(.3+.9*EB),(.35+Math.random()*.5+1.1*EB)*Math.sqrt(S),(Math.random()-.5)*(.3+.9*EB));es[i]=(.025+Math.random()*.03)*(1+.6*EB);break;}}}}
   var target=new THREE.Vector3(0,.7,0);
   function baseR(){return 10.5/Math.min(1,camera.aspect*.95);}
   function size(){W=host.clientWidth||W;H=host.clientHeight||H;renderer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix();
-    emMat.uniforms.uScale.value=H*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360))/renderer.getPixelRatio();}
+    emMat.uniforms.uScale.value=H/(2*Math.tan(FOV0*Math.PI/360))*PR/PR0;}
   var ro=null;if(typeof ResizeObserver==='function'){ro=new ResizeObserver(size);ro.observe(host);}size();
   var last=performance.now(),acc=0;
   function frame(now){
     if(stop)return;requestAnimationFrame(frame);
-    var dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
+    var raw=now-last,dt=Math.min(.05,raw/1000),t=now/1000;last=now;
+    /* if the fire is too heavy for this device (slower than about 28 frames a second), draw it at a lower resolution: it is soft anyway */
+    if(t0!==null&&raw>36&&raw<400){if(++slow>=5&&PR>PR0*.45){PR=Math.max(PR0*.45,PR*.75);renderer.setPixelRatio(PR);size();slow=0;}}else if(slow>0)slow--;
     var s=t0===null?0:(now-t0)/1000,ang=OM*(s-(1-Math.exp(-.9*s))/.9)+spinA,ph=Math.min(1.45,.32+.05*Math.sin(s*.25)+tiltA),r=baseR();
-    camera.position.set(target.x+r*Math.sin(ph)*Math.sin(ang),target.y+r*Math.cos(ph),target.z+r*Math.sin(ph)*Math.cos(ang));
-    camera.lookAt(target);
+    /* camera move at the end: DOL glides in until the flame fills the screen, LOOK then tilts up to the dark above it */
+    var tg=target;
+    var fv=FOV0+(FOV1-FOV0)*DOL;if(Math.abs(camera.fov-fv)>.01){camera.fov=fv;camera.updateProjectionMatrix();}
+    if(DOL>0){var tn2=2*Math.tan(camera.fov*Math.PI/360),fc=new THREE.Vector3(0,FY+BH*.3*S,0),rE=Math.max(.75,Math.min(1.4,.75*S/(tn2*camera.aspect)));
+      r=r*Math.pow(rE/r,DOL);ph=ph+(1.5-ph)*DOL;tg=target.clone().lerp(fc,DOL);}
+    camera.position.set(tg.x+r*Math.sin(ph)*Math.sin(ang),tg.y+r*Math.cos(ph),tg.z+r*Math.sin(ph)*Math.cos(ang));
+    if(LOOK>0){var dv=tg.clone().sub(camera.position),hl=Math.hypot(dv.x,dv.z)||1e-4,p0=Math.atan2(dv.y,hl),p1=p0+1.5708*LOOK;
+      camera.lookAt(camera.position.x+dv.x/hl*Math.cos(p1),camera.position.y+Math.sin(p1),camera.position.z+dv.z/hl*Math.cos(p1));
+      }
+    else camera.lookAt(tg);
     flare*=.95;if(Math.random()<.015*K*G){flare=Math.min(1,flare+.5);ember(1+(Math.random()*2|0));}
     var f=(.95+.12*Math.sin(t*7.3)+.08*Math.sin(t*13.1+1)+(Math.random()-.5)*.1)*K*G;
-    S=SZ*(.2+.8*K)*(1+(G-1)*6/2.2);renderer.toneMappingExposure=1.15*(1+.35*(G-1));fire.scale.setScalar(S);fire.position.y=FY+BH/2*S;
-    tongues(t);fireMat.uniforms.uTime.value=t;fireMat.uniforms.uFlare.value=flare;fireMat.uniforms.uInt.value=f;
-    fire.updateMatrixWorld();var lc=fire.worldToLocal(camera.position.clone());fireMat.uniforms.uCam.value.copy(lc);fireMat.uniforms.uIn.value=(Math.abs(lc.x)<.95&&Math.abs(lc.y)<1.4&&Math.abs(lc.z)<.95)?1:0;
+    S=SZ*Math.max(.02,K)*(1+(G-1)*6/2.2);renderer.toneMappingExposure=1.15*(1+.35*(G-1));fire.scale.setScalar(S);fire.position.y=FY+BH/2*S;
+    tongues(t);fireMat.uniforms.uTime.value=t;fireMat.uniforms.uFlare.value=flare;
+    /* K = how far the torch is lit. The flame is bright from its first spark (only its size and the light it throws grow with K),
+       and the scene's own dim light comes up with it, so with K at 0 everything is simply dark: no veil is needed.
+       AT: the share of that dim light at each tenth of K, measured so that the whole picture brightens in a straight line with K. */
+    var ax=Math.min(9.999,K*10),ai=ax|0,A=K<.1?AT[1]*Math.pow(K*10,.6):AT[ai]+(AT[ai+1]-AT[ai])*(ax-ai);
+    fireMat.uniforms.uInt.value=K>0?f/K*Math.min(1,K/.06):0;hemi.intensity=.5*A;rim.intensity=.35*A;
+    var eg2=Math.pow(K,2.2);for(var bi=0;bi<BLUES.length;bi++)BLUES[bi].emissiveIntensity=eg2;   /* the blue's own glow comes up in step with the rest */
+    fire.updateMatrixWorld();var lc=fire.worldToLocal(camera.position.clone());fireMat.uniforms.uCam.value.copy(lc);/* "inside" starts a little before the box's wall, so the wall never falls in front of the camera's near plane (the flame would blink out) */
+    fireMat.uniforms.uIn.value=(Math.abs(lc.x)<1.2&&Math.abs(lc.y)<1.65&&Math.abs(lc.z)<1.2)?1:0;
     fireLight.intensity=(4*f+flare*3*K)*Math.pow(S,.8);fireLight.position.set(Math.sin(t*3.1)*.05,FY+.8*S,Math.cos(t*2.7)*.05);
-    acc+=dt*EMB*K*G*G/4;while(acc>1){ember(1);acc--;}
+    acc+=dt*EMB*K*G*G/4*(1+3*EB);while(acc>1){ember(1);acc--;}
     for(var i=0;i<MAXE;i++){var e=E[i];if(!e.on){ea[i]=0;continue;}
-      e.age+=dt;if(e.age>e.life||ep[i*3+1]>7){e.on=false;ea[i]=0;ep[i*3+1]=-50;continue;}
+      e.age+=dt;if(e.age>e.life*(1+1.2*EB)||ep[i*3+1]>7+9*EB){e.on=false;ea[i]=0;ep[i*3+1]=-50;continue;}
       e.v.x+=Math.sin(t*2+e.ph)*.01;e.v.z+=Math.cos(t*1.7+e.ph)*.01;
       ep[i*3]+=e.v.x*dt;ep[i*3+1]+=e.v.y*dt;ep[i*3+2]+=e.v.z*dt;
-      var l=1-e.age/e.life;ea[i]=Math.min(1,l*2)*(.6+.4*Math.sin(t*9+e.ph*3));}
+      var l=1-e.age/(e.life*(1+1.2*EB));ea[i]=Math.min(1,l*2)*(.6+.4*Math.sin(t*9+e.ph*3));}
     eg.attributes.position.needsUpdate=eg.attributes.aA.needsUpdate=eg.attributes.aS.needsUpdate=true;
-    renderer.render(scene,camera);
+    renderer.setClearColor(0x0d0907,CLR);renderer.render(scene,camera);
   }
   requestAnimationFrame(frame);
   return{
@@ -1013,42 +1143,54 @@ function startTorch(host){
     tilt:function(deg,ms){const from=tiltA,to=deg*Math.PI/180;return new Promise(res=>{const a0=performance.now();const st=now=>{const u=Math.min(1,(now-a0)/ms);tiltA=from+(to-from)*u;u<1?requestAnimationFrame(st):res();};requestAnimationFrame(st);});},
     spin:function(ms,turns){turns=turns||1;return new Promise(res=>{const a0=performance.now();const st=now=>{const u=Math.min(1,(now-a0)/ms);spinA=u*turns*Math.PI*2;u<1?requestAnimationFrame(st):res();};requestAnimationFrame(st);});},
     setG:function(v){G=Math.max(1,v);},
+    cam:function(d,l){DOL=Math.max(0,Math.min(1,d));LOOK=Math.max(0,Math.min(1,l));},
+    /* how much of the scene's own dark sky is painted (1) or left clear so the room behind shows (0) */
+    clear:function(v){CLR=Math.max(0,Math.min(1,v));},
+    cut:function(v){fireMat.uniforms.uCut.value=v;},
+    /* the field of view to end on, so the tilt turns at the same rate as the room's wall */
+    fov:function(v){FOV1=v;},
+    /* the camera's upward angle now, in degrees above where it looked at the fire */
+    pitch:function(){return LOOK;},
+    embers:function(v){EB=Math.max(0,Math.min(1,v));},
     flamePos:function(){var v=new THREE.Vector3(0,FY+BH*.35*S,0).project(camera),d=camera.position.distanceTo(target);return{x:(v.x+1)/2*W,y:(1-v.y)/2*H,h:BH*S/(2*Math.tan(camera.fov*Math.PI/360)*d)*H};},
     setK:function(v){K=Math.max(0,Math.min(1,v));},
     /* the logo's spheres, stem and floor fade away (1 = solid, 0 = gone) so only fire is left as it grows */
-    fade:function(v){BODY.forEach(function(m){var mt=m.material;mt.transparent=v<1;mt.opacity=v;mt.depthWrite=v>=1;m.castShadow=v>=1&&m!==BODY[0];m.visible=v>.01;});},
+    fade:function(v){BODY.forEach(function(m){var mt=m.material;mt.transparent=v<1;mt.opacity=v;mt.depthWrite=v>=1;m.castShadow=v>=1&&m!==BODY[0];m.visible=v>.01;});blob.material.opacity=v;blob.visible=v>.01;},
     dispose:function(){stop=true;if(ro)ro.disconnect();try{renderer.dispose();renderer.forceContextLoss();}catch(_){}if(renderer.domElement&&renderer.domElement.remove)renderer.domElement.remove();}
   };
 }
 /* a flat stand-in when WebGL / three.js is not there: the torch drawn in 2D, same timings */
 function startTorch2D(host){
   const cv=document.createElement('canvas');host.appendChild(cv);const c=cv.getContext('2d');
-  let W=0,H=0,stop=false,K=1,G=1,B=1,ang=0,t0=null;
+  let W=0,H=0,stop=false,K=1,G=1,B=1,ang=0,t0=null,DOL=0,LOOK=0,CL=1;
   function size(){W=host.clientWidth||420;H=host.clientHeight||640;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);}
   size();addEventListener('resize',size);
   function frame(now){
     if(stop)return;requestAnimationFrame(frame);
     const t=now/1000,cxp=W/2,cyp=H*.56,u=Math.min(W,H)*.11;
-    c.fillStyle='#0d0907';c.fillRect(0,0,W,H);
+    c.clearRect(0,0,W,H);c.fillStyle='rgba(13,9,7,'+CL+')';c.fillRect(0,0,W,H);
+    c.save();if(DOL>0||LOOK>0){const fy=cyp-u*1.2,z=1+5*DOL;c.translate(W/2,H/2+LOOK*H*1.6);c.scale(z,z);c.translate(-W/2,-(H/2+(fy-H/2)*DOL));}
     const s=t0===null?0:(now-t0)/1000;ang=.6*s;
     /* four cut spheres of the logo, revolving */
     const spheres=[0,1,2,3].map(i=>{const a=ang+i*Math.PI/2;return{x:cxp+Math.sin(a)*u*1.9,z:Math.cos(a),i};}).sort((a,b)=>a.z-b.z);
     spheres.forEach(sp=>{const r=u*(.85+.25*(sp.z+1)/2),y=cyp+u*.5;
       const g=c.createRadialGradient(sp.x-r*.3,y-r*.3,r*.1,sp.x,y,r);
       if(sp.i%2){g.addColorStop(0,'#5a8cff');g.addColorStop(.6,'#0152bf');g.addColorStop(1,'#031a4a');}else{g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#050505');}
-      c.globalAlpha=(.55+.45*(sp.z+1)/2)*B;c.fillStyle=g;c.beginPath();c.arc(sp.x,y,r,0,6.283);c.fill();c.globalAlpha=1;});
+      c.globalAlpha=(.55+.45*(sp.z+1)/2)*B*Math.min(1,K*K);c.fillStyle=g;c.beginPath();c.arc(sp.x,y,r,0,6.283);c.fill();c.globalAlpha=1;});
     /* the flame */
     const h=u*3.2*K*G,fl=(.92+.08*Math.sin(t*9)+.05*Math.sin(t*15));
     c.globalCompositeOperation='lighter';
     [[1.9,'rgba(255,90,20,'+(.16*K)+')'],[1.2,'rgba(255,150,40,'+(.28*K)+')'],[.7,'rgba(255,210,110,'+(.55*K)+')'],[.32,'rgba(255,250,220,'+(.9*K)+')']].forEach(([k,col])=>{
       const rr=h*k*fl;const g=c.createRadialGradient(cxp,cyp-h*.25,0,cxp,cyp-h*.25,rr);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,80,20,0)');
       c.save();c.translate(cxp,cyp-h*.25);c.scale(.55,1.25);c.translate(-cxp,-(cyp-h*.25));c.fillStyle=g;c.fillRect(cxp-rr,cyp-h*.25-rr,rr*2,rr*2);c.restore();});
-    c.globalCompositeOperation='source-over';
+    c.globalCompositeOperation='source-over';c.restore();
   }
   requestAnimationFrame(frame);
-  return{go(){t0=performance.now();},tilt(){return wait(0);},spin(ms){return wait(ms);},setG(v){G=Math.max(1,v);},setK(v){K=Math.max(0,Math.min(1,v));},fade(v){B=Math.max(0,Math.min(1,v));},
+  return{go(){t0=performance.now();},tilt(){return wait(0);},cam(d,l){DOL=d;LOOK=l;},embers(){},clear(v){CL=v;},fov(){},cut(){},spin(ms){return wait(ms);},setG(v){G=Math.max(1,v);},setK(v){K=Math.max(0,Math.min(1,v));},fade(v){B=Math.max(0,Math.min(1,v));},
     flamePos(){return{x:W/2,y:H*.56-Math.min(W,H)*.11*1.2,h:Math.min(W,H)*.11*3.2*K*G};},dispose(){stop=true;cv.remove();}};
 }
+/* the same, at a steady rate (no easing) */
+const lin=(ms,fn)=>new Promise(res=>{const t0=performance.now();const st=now=>{const u=Math.min(1,(now-t0)/ms);fn(u);u<1?requestAnimationFrame(st):res();};requestAnimationFrame(st);});
 const ramp=(ms,fn)=>new Promise(res=>{const t0=performance.now();const st=now=>{const u=Math.min(1,(now-t0)/ms);fn(u*u*(3-2*u));u<1?requestAnimationFrame(st):res();};requestAnimationFrame(st);});
 /* light thrown off the flame, drawn on a layer over the whole screen, ending in a white-out */
 function morphFx(){
@@ -1302,7 +1444,7 @@ function wallTick(now){
   else if(WALL.phase==='out'&&now-WALL.tOut>=FADE_OUT){spawnBatch(now);}
   if(!WALL.phone){
     const f=1-Math.pow(.98,dt*60);WALL.rx+=(WALL.tx-WALL.rx)*f;WALL.ry+=(WALL.ty-WALL.ry)*f;
-    WALL.el.style.transform='translateZ('+WALL.P+'px) rotateX('+WALL.rx.toFixed(3)+'deg) rotateY('+WALL.ry.toFixed(3)+'deg)';
+    WALL.el.style.transform='translateZ('+WALL.P+'px) rotateX('+(WALL.rx+(WALL.tilt||0)).toFixed(3)+'deg) rotateY('+WALL.ry.toFixed(3)+'deg)';
   }
   for(const t of WALL.tiles){
     const pa=phaseAlpha(t,now);
@@ -1416,6 +1558,14 @@ function sunSVG(cls,cx,cy,R){
     <g class="rays" fill="none" stroke="#e3be65" stroke-width="1.4" stroke-linecap="round" opacity=".9">${min}</g><g class="rays2" fill="none" stroke="#c99a3e" stroke-width=".9" stroke-linejoin="round" opacity=".95">${maj}</g>
     <circle cx="${cx}" cy="${cy}" r="${R*.4}" fill="none" stroke="#c99a3e" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${R*.3}" fill="none" stroke="#a87b2e" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/>
     <text x="${cx}" y="${cy+R*.07}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${(R*.2).toFixed(0)}" fill="#8c1c2c">2007</text></svg>`;}
+/* In memoriam: batchmates who have passed (id: the day). Their spread carries a black ribbon, both dates and a candle that is lit
+   as the reader arrives; "Now in" and the 2007 contact card are left out of it. Their floating portrait carries the ribbon too. */
+const MEMORIAL={aubrey:{died:'December 21, 2026'}};
+const RIBBON='<svg class="mribbon" viewBox="0 0 40 60" aria-hidden="true"><path d="M10 57L26 21C30 12 26 4.5 20 4.5S10 12 14 21L30 57" fill="none" stroke="#131012" stroke-width="7.2" stroke-linejoin="round"/><path d="M10 57L26 21C30 12 26 4.5 20 4.5S10 12 14 21L30 57" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const LEAF='<svg viewBox="0 0 140 60" aria-hidden="true"><path d="M1 34.6C6 34.2 10 33.6 16.5 32.9" fill="none" stroke="#6a3814" stroke-width="2.4" stroke-linecap="round"/><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z" fill="url(#mlf1)" stroke="#5c2e0f" stroke-width=".9" stroke-opacity=".75"/><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z" fill="url(#mlf2)"/><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z" fill="none" stroke="#6e3a14" stroke-width="6" stroke-opacity=".3" clip-path="url(#mlfc)"/><ellipse cx="57" cy="40" rx="6" ry="3.2" fill="#6b3510" fill-opacity=".2"/><ellipse cx="103" cy="21" rx="3.4" ry="2" fill="#6b3510" fill-opacity=".18"/><ellipse cx="82" cy="44.5" rx="2.6" ry="1.5" fill="#6b3510" fill-opacity=".22"/><path d="M26 32.6Q32 24.3 41 17.4M26 32.6Q32 39.2 41 44.6M36 32.2Q42 22.2 51 13.9M36 32.2Q42 40.3 51 46.9M46 31.8Q52 20.7 61 11.5M46 31.8Q52 40.9 61 48.3M56 31.5Q62 19.8 71 10.2M56 31.5Q62 41.0 71 48.8M66 31.1Q72 19.3 81 9.7M66 31.1Q72 40.7 81 48.5M76 30.8Q82 19.4 91 10.1M76 30.8Q82 39.9 91 47.4M86 30.5Q92 20.1 101 11.6M86 30.5Q92 38.6 101 45.3M96 30.3Q102 21.7 111 14.6M96 30.3Q102 36.8 111 42.1M106 30.1Q112 24.2 121 19.3M106 30.1Q112 34.3 121 37.8M115 30.0Q121 27.6 130 25.5M115 30.0Q121 31.5 130 32.8" fill="none" stroke="#e7bf82" stroke-width=".75" stroke-opacity=".6" stroke-linecap="round"/><path d="M16 33C52 31.6 98 29.6 136 30" fill="none" stroke="#efd19b" stroke-width="1.5" stroke-opacity=".85" stroke-linecap="round"/></svg>';
+/* the gradients and the clip the leaf uses, kept once in the page (copies of the leaf, on the page and in flight, all share them) */
+(document.body||document.documentElement).insertAdjacentHTML('beforeend','<svg id="mdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="mlf1" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#7e4218"/><stop offset=".42" stop-color="#b8792f"/><stop offset=".78" stop-color="#c48a3c"/><stop offset="1" stop-color="#9a5a24"/></linearGradient><radialGradient id="mlf2" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".42"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient><clipPath id="mlfc"><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z"/></clipPath></defs></svg>');
+const CANDLE='<div class="mcandle" aria-hidden="true"><i class="mglow"></i><i class="mmote"></i><i class="mmote"></i><i class="mmote"></i><i class="mmote"></i><svg viewBox="0 0 24 46"><path class="msmoke" d="M12 18.4C10.4 15.8 13.6 13.6 12.1 10.6S10.2 5.6 12.8 2" pathLength="100"/><g class="mfl"><path class="mflame" d="M12 1.5c3.2 5.2 6 8.2 6 12.3a6 6 0 0 1-12 0c0-4.1 2.8-7.1 6-12.3z"/><path class="mcore" d="M12 9.5c1.6 2.5 2.9 3.9 2.9 5.9a2.9 2.9 0 0 1-5.8 0c0-2 1.3-3.4 2.9-5.9z"/></g><rect class="mwick" x="11.3" y="18.5" width="1.4" height="4.5" rx=".7"/><circle class="member mh" cx="12" cy="18.9" r="2.6"/><circle class="member" cx="12" cy="18.9" r="1"/><rect class="mwax" x="7.2" y="22.5" width="9.6" height="22" rx="1.6"/><ellipse class="mpool" cx="12" cy="23.2" rx="3.7" ry=".85"/></svg><i class="mleaf">'+LEAF+'</i></div>';
 const face=(p,cls)=>p.photo?`<img class="${cls||''}" src="${p.photo}" alt="${esc(first(p))}" loading="lazy">`:`<span class="av ${cls||''}">${initials(p)}</span>`;
 const blkH=(ic,t)=>`<h3>${IC[ic]||''}${t}</h3>`;
 const sentences=t=>(t.match(/[^.!?…\n]+(?:[.!?…]+["”)\]]*|\n|$)\s*/g)||[t]).map(s=>s).filter(s=>s.trim());
@@ -1527,22 +1677,24 @@ function composePages(){
     <section class="blk">${blkH('quote','Most quoted words')}<p>"Mabait", "masaya", "kalog", "matalino", "friend for life". Written ${s.testimonials} times over, about 60 people, by the people who knew them at seventeen.</p></section>`,true));
   /* 5–6 the graduates: one wide spread */
   chap('Graduates',PAGES.length);
-  for(let i=0;i<sorted.length;i+=30){const k=add(page('txt','The Graduates',`<div class="super">The Graduates</div><div class="fgrid">${sorted.slice(i,i+30).map(p=>`<a data-go="${p.id}"><span class="ph">${face(p)}</span><span>${esc(first(p))}</span></a>`).join('')}</div><div class="super2">2007</div>`,false,{wide:1,fillg:1}));GRADS.push(k);}
+  for(let i=0;i<sorted.length;i+=30){const k=add(page('txt','The Graduates',`<div class="super">The Graduates</div><div class="fgrid">${sorted.slice(i,i+30).map(p=>`<a data-go="${p.id}"${MEMORIAL[p.id]?' class="mem" title="In loving memory"':''}><span class="ph">${face(p)}</span>${MEMORIAL[p.id]?RIBBON:''}<span>${esc(first(p))}</span></a>`).join('')}</div><div class="super2">2007</div>`,false,{wide:1,fillg:1}));GRADS.push(k);}
   /* I · the graduates: one spread each, the full portrait on the left, everything about them on the right */
   chap('Batchmates',PAGES.length);PAGES.push(...divider('I','The Graduates','Sixty of us, one spread each: the face on the left, the story on the right','collage'));
   const row=(l,v)=>`<div class="frow"><b>${l}</b><span>${v||'<i class="blank"></i>'}</span></div>`;
   sorted.forEach(p=>{
     PERSON_PAGE[p.id]=PAGES.length;
     const nick=(p.nick||[]).filter(n=>n.length<24);
-    add(page('plate',RUN,`<div class="plate gradfull"><div class="pframe"><svg class="trace" viewBox="0 0 100 100" preserveAspectRatio="none"><rect class="b" x="1" y="1" width="98" height="98" pathLength="100"/><rect x="1" y="1" width="98" height="98" pathLength="100"/></svg><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}" loading="lazy">`:`<span class="ini">${initials(p)}</span>`}</div></div><div class="gcap"><b>${esc(p.name)}</b>${p.section?`<small>IV-${esc(p.section)}</small>`:''}</div>`,false,{pid:p.id}));
-    const blocks=[rawB(`<div class="facts pfacts"><div class="fn">${esc(p.name)}</div>${row('Nickname',nick.length?'“'+nick.map(esc).join('” · “')+'”':'')}${row('Birthday',p.bday?esc(p.bday)+zodSVG(p.zodiac):'')}${row('Hometown',esc(p.hometown))}${p.section?row('Section','IV-'+esc(p.section)):''}${p.current?row('Now in',esc(p.current)):''}${p.shout?`<div class="fq">“${esc(p.shout)}”</div>`:`<div class="fq blank-q">self-quote</div>`}</div>`)];
+    const mem=MEMORIAL[p.id],mspan=mem?(p.bday?esc(p.bday)+' – ':'')+esc(mem.died):'';
+    add(page('plate',RUN,`<div class="plate gradfull"><div class="pframe"><svg class="trace" viewBox="0 0 100 100" preserveAspectRatio="none"><rect class="b" x="1" y="1" width="98" height="98" pathLength="100"/><rect x="1" y="1" width="98" height="98" pathLength="100"/></svg><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}" loading="lazy">`:`<span class="ini">${initials(p)}</span>`}${mem?'<i class="msweep"></i>'+RIBBON:''}</div></div><div class="gcap${mem?' inmem':''}">${mem?'<em>In loving memory</em>':''}<b>${esc(p.name)}</b>${mem?`<small class="mdates">${mspan}</small>`:''}${p.section?`<small>IV-${esc(p.section)}</small>`:''}</div>`,false,{pid:p.id,mem:mem?1:0}));
+    const blocks=[rawB(`<div class="facts pfacts"><div class="fn">${esc(p.name)}</div>${row('Nickname',nick.length?'“'+nick.map(esc).join('” · “')+'”':'')}${row('Birthday',p.bday?esc(p.bday)+zodSVG(p.zodiac):'')}${row('Hometown',esc(p.hometown))}${p.section?row('Section','IV-'+esc(p.section)):''}${p.current&&!mem?row('Now in',esc(p.current)):''}${p.shout?`<div class="fq">“${esc(p.shout)}”</div>`:`<div class="fq blank-q">self-quote</div>`}</div>`)];
     if(p.dreams.length)blocks.push(listB('rocket','Dreams in 2007',p.dreams.map(esc)));
     if(p.songs.length)blocks.push(listB('music','High school playlist',p.songs.map(x=>{const y=ytFor(x);return esc(x)+' '+(y?playBtn(y.id,x):(/^(harapin|open door|not yet over)\b/.test(ytNorm(x))?'<span class="bsong">section song</span>':findBtn(x)));}),true));
     if(p.msg)blocks.push(rawB(`<div class="take"><b>Message to the batch</b>${esc(p.msg)}</div>`));
     if(p.extra)blocks.push(rawB(`<div class="chips"><span class="chip">${esc(p.extra)}</span></div>`));
-    if(p.emails.length||p.phones.length)blocks.push(rawB(`<section class="blk">${blkH('mail','Contact card, as typed in 2007')}<div class="mono">${[...p.emails,...p.phones].map(esc).join(' · ')}</div></section>`));
+    if(mem)blocks.push(rawB(`<div class="memblk">${CANDLE}<b>Forever part of Bidlisiw</b><span>Batch 2007 remembers you, ${esc(nick[0]||first(p))}.</span></div>`));
+    if(!mem&&(p.emails.length||p.phones.length))blocks.push(rawB(`<section class="blk">${blkH('mail','Contact card, as typed in 2007')}<div class="mono">${[...p.emails,...p.phones].map(esc).join(' · ')}</div></section>`));
     const fp=flow(blocks,esc(p.name));
-    fp.forEach(h=>add(page('txt',esc(p.name),h,false,{pid:p.id})));
+    fp.forEach(h=>add(page('txt',esc(p.name),h,false,{pid:p.id,mem:mem?1:0,cand:mem&&h.includes('memblk')?1:0})));
     if((1+fp.length)%2===1)add(page('txt',esc(p.name),`<div class="autoh">Autographs</div><div class="autoq">${p.shout?'“'+esc(p.shout.length>90?p.shout.slice(0,88)+'…':p.shout)+'”':'Sign here, batchmate.'}</div><div class="autog">${'<i></i>'.repeat(7)}</div>`,false,{pid:p.id}));
   });
   /* II · testimonials: after every profile, what the batch wrote, one batchmate after another */
@@ -1600,7 +1752,7 @@ function composePages(){
 const blankPage=side=>`<div class="pg ${side}"></div>`;
 function pageHTML(k,side){const p=PAGES[k];if(!p||p.kind==='blank'||p.kind==='end')return blankPage(side);
   if(p.bare)return `<div class="pg ${side}">${p.html}</div>`;
-  return `<div class="pg ${side}${p.wide?' wide':''}"><div class="runhead">${p.run}</div>${p.kind==='plate'?p.html:`<div class="txt fit${p.fill?' fill':''}${p.fillg?' fillg':''}${p.fillt?' fillt':''}">${p.html}</div>`}<div class="folio">${k+1-PAGE0}</div></div>`;}
+  return `<div class="pg ${side}${p.wide?' wide':''}${p.fillg?' gpage':''}"><div class="runhead">${p.run}</div>${p.kind==='plate'?p.html:`<div class="txt fit${p.fill?' fill':''}${p.fillg?' fillg':''}${p.fillt?' fillt':''}">${p.html}</div>`}<div class="folio">${k+1-PAGE0}</div></div>`;}
 const coverHTML=()=>`<div class="cover"><div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
  <div class="top"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAImCAYAAABNfrDpAABD80lEQVR42u3dfbDdVZ3n+0+OiASieL1SIliIhYEhKBdCXC0hXCWGAlctmiDKBKopkGLAiz2AM5qjQvbl7oDOiU4JdkkJgwjDHUiBSGjWXUARA7eB4CzCQ8M1NIkOyBiExrJ9CEYQ5f5xVk4fwsk5++H3/Hu/qlLFw8nZe3/X7/ddn71+T7O+fMp+AgAAqJMRSgAAAAgwAAAABBgAAAACDAAAIMAAAAAUaxdKgJ1x1syR9G4f4rucNe+U9A4f4tsl7e6smS1pVx/iWyW9RdIsSa9L+rOkP0l61VmzTdIffIi/l/Q7Z81vJP3ah/grZ81WSfIhUmigGf1CkuZIerekd0l6p6R3SHq7pN0lzZa0q6SJnuFDnOgZzppXJW3zIf5B0u+dNb+T9Bsf4q+dNb+StJV+gclmcRl1e8feWTNX0gGSPiDp/T7E/Zw17/MhvlfS3pL2yPH1X5b0gqRfOmt+4UN8zlnzcx/iM86an0nanJobgIr2DEn7SXqfpIF6Rp+B5GVJLzhrfulD/IWz5jlJP5f0jCR6BgEGDXWQs+ZQSR/2IR4i6WBJB6nahxD/IulpSU9J+omz5klJT0h6mm9hQL6cNQdJOlTShyXl1jMy3pcneoaz5ieSnvQhPpH+GwgwqIF9nTUflWQkfcSHOF/Sng36fL+V9KikhyVFZ82PJW0h1AADh5V9JU30DEmF9YyC9tuJnuGsiZJ+7EPcwsgTYFC+/Z01H5d0tKSjfYhzW1iDzZLuT3/uc9Y8S6ABdhpY9pc00TMkldYzStxPNztrJnqGD/FZtgwCDPK3i6TjnTXHSlriQ5xHSd5ko6S1zpp7JN3lQ3yNkqDNPcNZc7ykYyUtkVSZnlGhLxobnTVrJd3jQ7xLEj2DAIOMvEfSCc4a50P8pMbP5EdvXpV0pyTvrLlD0ouszqANPcNZc4IkJ6myPaOi++Krku501nhJd/gQX2RzIsCg/wZ0sqSTfIhLKEdm1kq6zVlzK2EGTe0ZGl9pqbya7H9rnTW3SbqVMEOAwc7t4qw5VdIpkhyTa/79U9LNzpqbJL1GvVE3zppdJE30jNrtgPXb57yz5mZJN3FomgCDcYskne6sOc2HOIdyFG6rpBudNTdIeoAggxoEl0WSTpd0msZvHlfPbxD13de2OmtulHSDD/EBtkgCTNvMlnSWs+ZMH+ICylEZGyRd56y5VuN3BaUiqEzPcNacJelMSY3oGQ3ZvzY4a67zIV4raRubKQGmyeY5a86RdLYPcQ/KUVkvS7rGWXO1pI0EGZTFWTNP0jmSzla+d8cmwAzZM5w110i62oe4kS2XANMki50150k6mcmwdm6VdKWzZh1jhwKDy2JJ50k6uamfsan7U7pI4Eof4jq2ZAJMnS111pzvQzyGUtTevZK+7axZQ5BBjpPfUknnS2p8z2jBfnSvs+bbPsQ1bNkEmDr5jLPmC5KOZLJrnIckfctZcwtjiwyDy2ckfUHSkW35zC3afx5y1nzLh3gLWzoBpsqWOmu+JGkhk1vjrZf0DVZkMGRwWSrpS5IWtu2zt3C/We+s+QYrMgSYqlks6SvOmiVMZq2zVtLXOUcGfQaXxZK+oprcdI4Ak23PcNZ8nXNkCDBlmydphbNmGZNX662WtNJZw1VLmC64zJO0QtKyttei7fuJs2a1pJVctTSYtyw6ZE+qMJjZki5z1ty4afOWD23azNPZoQ9J+vymzVt2d9Y8eODcfV9ju8DknuGsuUzSjWlbab227x9p7vi8s2b3TZu3PCgeIkmAKcBZzpo1mzZvOZ4JClM4atPmLZ/dtHnLb5w1j7GNwFlz1oFz910j6XiqQYCZog5HSfqss+Y3mzZveYyK9GaEEvRlvqS7nDXf8yHuQzkwjX0kfc+HeJek+c4aKtLO4DLfWXOXpO+lbQLYac/wIX4vzTHzKQcBJktdZ80jko7j/Ab04ThJj/gQu4SY1oWXrqRH0jYA9NwzfIiPpO0H0+AQ0swWO2tuPXDuvv+W4IIhfGzT5i0nStrsrHmGpfNGB5fFB87d91ZJ/5ZqTI/9YNrafEzSic6azZs2b3mGirwZKzDTG3PW/MiHeDjhBRk4XNKPfIhjrMY0NryMSfpRGmtg6J7hQ/xR2q5AgOnJQkkPO2uWE1yQg+U+xIclLSTINCa4LHTWPCxpOdVA1nyIy9OctJBqEGCmnVycNQ9KWkB4QY4WSHrQh7icEFP78LJc0oNpTIHceoYP8cG0vYEA8wZ7S1rjrBkjuKBAY+m24ntTivr1DGfNGkks76Mw6RA0PYMA869fotIVRicSXlCCEzV+tYpjNaYmDcOaiZ5BNVBCiDlR0iPOGkeAabeLnDV3cF8XlGwfSXf4EC8ixFQ+vFwk6Q5xXxeU3DN8iHek7ZEA0zK7SbrJWXMpqy6okEt9iDc5a3YjyFSvZzhrbpJ0KaVAVfgQL03b5W4EmHY4VNJDPIARFbXMh/iQD/FQQkx1eoaz5iHxAEZUM8QsS3PaoQSYZluarjI6jPCCCjtM41cpLSXElMtZM9EzqAaq3DPSVUpLCTDNdIGz5jYf4hy2ddTAHEm3+RAvIMSUFl4ukHRbGgug8j3Dh3hb2m4JMA0y5qy5nFUX1NDl3L23lPAyJulyKoG68SFe3oa797YlwFzHXXVRc8t9iNcRYgoLL9eJu+qi3iFmedqOCTA19TZJdzhrziC8oAHOSJdNvo1S5NcznDV3SDqDUqABIeaMtD03smc0OcDsJWmts8YRXtCkxQEf4lpJe7Eak33PcNasleQoBRoUYlzarvciwNTDfpLudtYsIryggRZJutuHuB8hJrue4ay5O9UWaFqIWSTp7jQ3EmAq7IOS7nLWHE54QYMdLukuH+IHCTHD9wxnzV2ppkCje4az5oMEmGo6UFJw1hxMeEELHCwp+BAPJMQMxllzoLMmpFoCje8ZPsTgrDmQAFOxb1GSvLNmLuEFLTJXkmclZvCekWoItKpnNGElpikBZj9Jf094QYsb0t9zTkx/PcNZ8/eEF7SRD3GuD/HvVfNzYpoQYPaStIbDRmi5gyWt8SFydVIPPcNZs0YcNgI9Y41qfHVS3QPM2yT9kBN2AUnjJ+n90If4NkLMznuGs+aH4oRdQJIOT/tDLe8TU/cA8wMulQbeYJGkH1CGqTlrfiAulQYm+BAXpf2CAFOg67hJHTD1PM1jB6YML9eJm9QBU4UYV8fHDtQ1wIzxeABgWmfwAMg3hJcx8XgAYLoQc0bdHgBZxwBzAQ9mBHqy3Id4QdtDjLPmAvFgRqCXELM87S8EmBwslXQ54QXo2eU+xKVtDTHOmqWSLmczAHoOMZen/YYAk6FDJd3AkjjQtxt8iIe2cN85VNINDD/Qd4i5wVlzKAEmG7tJut5ZM4fVF6BvcyRd70PcrUWfeTdnzfXpswMYoGekuZcAM6TvO2sOI7wAAzss7Uet+LDOmu+nzwxgAD7Ew9J+RIAZwkXOmmWEF2Boy3yIFzU9xDhrLpK0jOEGhg4xy9L+RIAZpBc5ay4lvACZuTTd86Gp4cVJupRhBjILMZem/YoA04e9JV3F5gNk7iof4t4NDDH0DCCfEHNV2r8IMD36rrNmH1ZfgMztI+m7TftQzprvps8GIOOekfYvAkwPljtrTiS8ALk5Md20qinhZbmkExlWIB8+xBPTfkaAmcZCSWNsLkDuxnyICxsQYugZQDEhZsxZs5AAs3NXOGvE6gtQzP5W933NWXMFwwgU1zMIMDv5RuisWUB4AQqzIO13dQ0vY+kzACiAD3FBVR76WKUAs1jjD59jCwGKtdyHuLhuIcZZs1g8pBEoI8QsT/sfASb5Js85Asrb/2r45eGbDBvQ3v2vKgGm66w5nNUXoDSHp/2wFm/WWdNN7xlACXyIh6f9sNUBZr6kFWwOQOlW+BDn1yDE0DOAaoSYFc6a+W0OMF/jqiOgMr5W9X3RWfM1hgmoTs9oa4A5S9JxhBegMo6TdFZVV2GcNWel9wigAnyIx6X9slUBZraklZy4C1TOSh/i7Arum7MlrWR4gMqFmJVp/2xNgLmEZx0BlbSPpEuq9qacNZeIZx0BlewZaf9sRYCZJ+7fAFTZch/ivAqtwtAzgApL94aZ14YAs4ITd4HKq8yVPs4arjoC6BmlB5jFkpYRXoDKW1aFO/SmO34uYziAavMhLivyDr1lBJivcOIuUBtfqcCXja8wDEB9ekZTA8xSZ80SVl+A2liS9ttSXtxZszS9BwA14ENckvbbxgWYLzG8QO18qcQvHfQMoIY9o2kB5jPOmoWsvgC1szDtv4W+qLPmM+m1AdSID3Fh2n8bE2C+wLACtfWFlrwmig2pFIGeUfkAs1TSkay+ALV1pA+xsHNh0jH0Iyk7UE8+xCPzPhemqABzPkkbqL3zC/wScj7lBurfM+oeYBZLOobVF6D2jpGU+31h0n0kjqHcQL35EI/J874wRQSY81h9ARrjvIa8BoCa94y8A8w8SSez+gI0xsk5PyNpnqSTKTPQDD7Ek/N6RlLeAeYcVl+Axjknr1/srDmH8gL0jLIDzGxJZzNuQOOc7UOcncOXE3oG0EA+xLPT/l2bAHOWs2YPDh8BjbOHpLOy/qXOmrPS7wbQsJ6R9u/aBJgzGTOgsc7M4csJPQNocM+oS4BZJGkBqy9AYy2QtCjDw0iL0u8E0EA+xAXOmkV1CDCnc/Iu0HinZ/WLnDWnU06AnlF2gNlF0mmME9B4p/kQd8ngywo9A2gBH+JpaX+vbIA51Vkzh8NHQOPNkXTqsL/EWXNq+l0AGt4z0v5e2QBzCmMEtMYpFfkdANrTM3IJMO+R5BgfoDWcD/E9QxxGomcALeJDdM6a91QxwJzsrBGHj4BWGfjW/84aHhsA0DMqEWBOYlyA1jmppL8LoH09I5cA8x5JSxgXoHWWDHgYiZ4BtJAPcUna/ysTYE7g8BHQWif0+xecNSdQNqCdstj/swwwnIgHtLgfDfDlhZ4BtLhnVCXA7CLpk4wH0FqflNTPTe3oGUCL+RA/qSFvapdVgDle0q4cPgJaa9fUB3r76mXN8envAGhpz0h9oPQAcyzPPgJa79icfhYAPSO3AMOVBACW9LEKS88AWi5djVRqgNlf0jwOHwGtN0/S/j2sxu6ffhZAy3uGs2b/MgPMxzl8BGB7P5jpB5w1H6dMAHrtGXkGmKOpP4A++gE9A8DQ/YAAAyDTZtTD4WR6BoDSA8y+kuZy/guAZK6kfac5rLxv+hkAkA9xrrNm3zICzEcpP4Be+4Kzhp4BIJMsMWyAMZzAC2DHvjDg/wNAzygswHyEugPYsS9Mc1iZngEgk74wbICZT90B9NEX6BkA3sCHOFBfGCbAHCRpT07gBbCDPSUdNMXh5YPS/wOAN/WMIgPModQcQK/9wVlDzwAwpUH6wzAB5sOcwAtgZ/2hx/8GAAP1h2ECzCHUG8DO+sMUh5fpGQAyyxTDBJiDqTeAPvoDPQPAlHyIffeHQQPMLA1wwg2A1jhI0qxJh5npGQBm7BlFBJi5kka4AgnANL1l7o49g7IA2FnPcNb09ZiRQRvKAdQaQK99wllDzwCQabYYNMB8gCuQAMzUJyat0n6AcgCYqWcUEWDeT50BzNQnJn3RoWcAyDRbDBpg9qPOAGbqE5NWYOgZADLNFoMGmPdRZwB99Al6BoAZe0Y/p6cMGmDeS50B9NEn6BkApuVD7KtPDBpg9uYSagAz9Ymd/DMAzNQzcgkwc5w1e1BnADPYI/WLOemfAWDGntHrD+8ywAu8mxoDoF8AyJoP8d2Stvbys4OswLyLw0cAeu0X6Q8AzMhZ03O/GCTAvJOb2AHotV+kPwDQa8/oySCHkN5BfQHQLwBkzYfYc88YJMC8nRIDoF8AKLNnDBJgduccGAC99gtKACCPnjFIgJlNfQHQLwCU2TMGCTC7Ul8A9AsAZfaMQa5CeitXIQHotV+kPwDQa8/oySArMG+hvuMIcpgJ54vRLwDk0zMGCTCzmLwBQm4//QIAsu4ZgwSY16kvdsaHyISFqfxflAA7hHvmEgyVMQY5B+bP1BcAAOSg54wxSID5E/UFauc/UgIANdBzxhjkENKr1Beol85Y95uSvilJ3dEOh/kAVFXPGWOQFZht1Beol8mhpTPWfb0z1n1d0vepDICK6TljDBJg/kB9gXqHmBRkzpwUZo6jQgAqoOeMMUiA+T31BWobYo6f6r93xrp3TQozAFCWnjPGIAHmd9QXqK27Z/qBSUHmTsoFoEjOmp4zxiAB5jeUGKivXk/i7Yx1j58UZniqNIAi9JwxBgkwv6a+QLt0xrovpyCzgWoAyIsPseeMMUiA+RUlBupt0EupO2PdIzhPBkBenDU9Z4xBAsxWH+LLlBloL074BZCDlyVtzTPASNIL1BkAIQZAhvrKFoMGmF9SZ6DesrojLyEGQBacNX1li0EDzC8oNQBCDIAM/cKHmHuAeY46AyDEAMhQX9li0ADzc+oMgBADIEN9ZYtBA8wz/SzzAGiVFZQAwCDZoogA8zPqDGAqnbFulyoA6JcPsa9sMWiA2SzpL5QbwE5CDIeSAPTjLylb5B5gXpf0NPUGAAAZeDpli9wDjCQ9Rb0B7ExBqzAPUmmg/pw1fWeKYQLMTyg5gJID0tuoBNAIfWeKYQLMk1yJBGAG38kxvEjSAkoMNMKTRQaYJ6g3UF9FHOLpjHXPq+P7BlC4vjPFMAHmaUm/peYAAGAIv/Uh9n1h0MiQL/oodQcwnSxXTFh9AZrHWTNQlhg2wDxM6YF2hwoAKCNLDBtgIifyAijIkZQAaKSBgsSwAebH1B2ol5JWXz6Twe+4gdEDGmmgLDFsgNmiPm/9C6CVoenmDH7HAVQSaJzNPsQtZQQYSbqf+gO18dWGfZ4PMaRAfTlrBs4QBBigRTpj3csa9nmeZFSBWis1wNzHibxALSynBAAq5r4yA8yzkjYyBkC1dca6YyW/hX/O6feuYHSBWtroQ3y2zAAjSWsZB6DSNlQgQO2V0+/tMrxA/ThrhsoOWQWYeziMBFRXZ6x7RN0/Q3e08xIjCTTKPVUIMHdJepWxACoZXppy192/a8FnBNriVR/iXVUIMK9JupPxADCDTwzxd1dSPqAZnDV3puxQeoCRJM+QAJVTqZWJzlh3bY6/m1UYoD6GzgxZBpg7OA8GqJbOWLdtn5cQA9QhvYR4R5UCzIviaiSAybx8PKMNqLB09dGLVQowknQbQwMgL93Rzvt6CG5/RaWASsskK2QdYG7lMBJQvgavvmxp+ecHmuDWKgaYF8XJvAAIcQCm4KzxPsQXs/hdIzm8v5sZIoCJexp/Sy2A1sosI+QRYG7yIW5ljADsJFT8HYEOaKWtPsSbqhxgXpN0I+MElBIOGj9Zd0c7Cwf4a/QkoGTOmhs15M3r8g4wknQDJ/MCyMlDAwS7UykbULobsvxleQWYB1SBp98CbcKhEuoDVJWzZoMP8YE6BBhJuo4hA0CIwc6wUt8qmWeCPAPMtT7ElxkzMGEW4sialeaqEl/7LWyZQKFe9iFeW6cAs03SNYwb2h5eiggxnbHu+prV5pwSX/s1tk6gOM6aa1ImqE2AkaSrWSJEm8PLzv4dpTuHEgCFuTqPX5p3gNmojG4ZDDTA/0YJstEd7Qx1L4nOWPcqqgjkz1lzqw9xYx0DjCRdySoM2mRnqy2dse7jRb5eXevUo9MyeAtHVPjzAU1xZV6/uIgAs07SvYwhWuJGJrXaBKgNOf5uxhmt56y514e4rs4BRpK+zSoMWjIpcsO0/sxt4Gf6NkEGeOO+UOcAs0YD3D0TqFl4eT3Ln+vR7jWv2aYGbgf/nr0BbeeseciHuKYJAUaSvsWQApn7KiUYyj+XEWKBFsh9zi8ywNziQ1zPmAKZTnRzqcVQr71XAS/zIbZ4tImzZr0P8ZYmBRhJ+gbnwoBAkqk/UP1qbwOdse6TVAct840iXqToALNG0lrGFpCUzeGLq4t4o7P3mp/3S6xjcwDqz1mzNu9zX8oKMJL0dVZhgMwOXxR2cnyeIaYz1j2m5mPJuS9AmuOLeqEyAsw6SasZYzTIf2TiIwQAbeesWZ3nfV+qEGAkaSWrMGjQxPvNJk/cBRw+anzwIpyhJVYW+WJlBZiNklYx1sDwE1x3tHNKU8IMEz1QT86aVXk986hqAUaSLvEhPs+wA0NP3rc0rBSvt2DMgCZ53od4SdEvWmaA2SZpBYeSACbEHWrQ1I/G/WDQSM6aFWlOb02AkaRrJd3N8AP1CTFFnBNThyDX73vkfjBoaHi524d4bRmvPVKBz/9VVmGA4SbH7mjn/65rWKlziAFQ3uNMqhBgHlXBZy4DDQwxp1ODQj3LFoq2c9as9CE+2uYAI0kdH+JjbA6oo+5o57+3bQIvcmWmijXojHXfz5aPloeXx3yInTLfw0iF6vFFDiWhpj5awAT+7jYXmMNJQOV8sew3UKUAs07cGwbY2QT+kma4vLg72lmS5WvOtMpS9PkxeYWYAU7GHeZ9WLZm1F2650vpzy8bqVhdRn2IG9g8gCknzpkmzx8V/Z6aEmIKfP//D1syah5eNvgQR6vwXkYqWJ8LOJSEuumOdmYxibfi8/PUbLTdBVV5I1UMMOsljbKNADNO4iumCFKFP9W5jEutcwgxH+rxdY9h60NbOWtGfYjrCTDTW+VDvJ3NBXVS5CpMmky7U0zk9zESA9WSm8wB04eX232IlTpPdaTC9focz0oCepp8Sz+k1IYnVnMlFFrseR/i56r2pqocYF6QdC7nw6BOil6F2WFyvTC9h78jxADIirPm3DQnE2D64CVdzOYDQkxPIeZbKcicn+frbHvp0UaGmBlWWP6ZLRstDS8X+xB9Fd/bSA3qd5kPcTWbEWoWYq6r6ERMiBmspnuxVaOF4WW1D/Gyqr6/kZrU8bM+xMfZnFAjn6UEtQwqRZzn8iEqjRqEl8d9iJXuY3UJMH+UdIYPcSubFeqirENJRWnLKkwOoebfs3eg4rZKOiPNvQSYDDwh6XRO6gUhhhBTs8CyozPYM1BlzprTfYhPVP19jtSsrmuUrrQAahRixtr62bkyacqA9DaqgAqHlwt9iGvq8F5HaljfK6p2Mx1gBl9u8oebbhWmriFm+yoM935By8LLKh/iFXV5vyM1rfOoD/F6NjfURdMPJc2kziEGaEl4ub4qD2lseoCRpDOrem060LYQM9MqTF1DDNCS8OJ9iGfW7X2P1Lzun/YhPsDmB0JMOaGEEAPUPrw84EP8dB3fe90DzCuSPuVDfIzNEDUKMa1+cCAhBqiMx3yIn0pzKQGmBC9JWupDfIptETVxaFM/WK+rNoQYoHRPSVqa5tBaGmnIQDwn6a99iJvZJlEHbT8fhhADlGqzs+av09xZWyMNGpCfSnKEGBBi6qONIaY72lnP1o8yw0uaK39a9w8y0rCB2STJcjgJhJhy9XMCcAtDzEVs+SjJU5Jsmitrb6SBA/RTScdzYi9AiKmo+9g6UDRnzWPOmuPTHNkIIw0dq+ckHccl1qgDDiW1MsQARYaXB9Kc+FyTPtdIg8fsJUlLuNkdCDHl6fdeMoQYIPPw4n2IS3yILzXts400fOxekXQCjx1ATULMuXV4n/2GjKJDDCEImAgv1/sQT1BN7/PS9gCz3Zk8ABI1cHVTP1i/IQbA0OFlVR0fD0CAmdqoD/FCNmtUGfeHGTfoKsr2v8cqDFoeXi6s24MZCTAzu8KHeJIPcSubOFDtEAOgb1udNSf5EK9ow4cdaeEAr5F0lA/xcbZ1VFHTr0riTr1ALh531hzlQ1zTlg880tKBfkLSkT7E1WzzjXWSpGcpQzFhowohZsefJQChLZw1q9Oc9kSbPvdIi8f8j5JO9SFezObfSLd1xrrv74x1X6/jm6/6KkwW4YDDSUAm4eViH+KpaU5rlRGGX5f5EE/wIT5PKZplewioa4hBdmEJaKDnnTUn+BAva2sBCDDjvKQjfIi3U4pmqmOI6Y52rmv6uGS1CrOzkEP4QRM5a2531hzR9hu1EmD+1QuSlrbh0rM2mXwopoYh5rNtGKNeQgxBBJgIL6M+xKU+xBfaXgsCzJut8iEe5UPcQCkaE2LetkOIeTtVaY6Zwg3hBw2xIV1lxE1ZCTDTWi/pI2wojfHq5H/pjHV/x3kx+QeHfgx6KIlwgjZw1qxKc9J6qkGA6dWoD/ETkh6jFPU21VU9KcRcSnWqYaYQM0xYIeigph5z1nyCUxsIMINa50Oc70NcSSmapzPWvSgFmauoRr3sLJRse+nRNl6i/X1WFZvFWbNS0nwf4jqqMbVdKEHvc126w+HXnDXHUY766Y52Zu2syXfGuudIOmf7z1Gtcmx76dFpV0tm7zV/qMNNTQw227fp7mhnD7agRgSXuyV91YfIjZIIMJl6VNLxPsSzUjreh5I0MKnuEHLaHmhmChVlvN50qy8t8u7OWPelSf/+B/beWnveWbPCh3gtpegNh5AGc60P8YOc5Fs/g4SRzlj39cl/JP0nKlkezoWRJL0+Obywalhv6STdDxJe+sMKzBBfFDV+ku/1klY4a5ZRknbojHVHJY0yeVRsh9xh9aXolaMCt78dVwj/hdGvbXBZ7UNc6UPcSDX6xwrM8DZq/JlKn5C0lnJUX9aBY9LKzJ+obj5hJMufr3Oo2ck5XO9ii6ldcFmbri46Nc0hGAArMNlZl84WX+qs+ZKkhZSkXTpj3V0kvZ5HSOrH9gk6y/NB6rqa0aBVmHWdse4xU4TxLnterax31nwjXRCCIbECk7016U6+p0h6iHJUU94BY9KqzDB+POikvT3I1Hny7jWADRLU6lSXtC0ds5P//X+yN9fCQ86aUyQdRXghwNTBLT7EhT7EkyTdSznaKYWYrQP+3b/K4j1sDzLczK0y/o8+t5+dhfADKGXl3eusOUnSQh/iLZSDAFM3a3yIi9M5MrdSjuoo6jBPZ6y7R5qIjijqs+1sVWKYMFPFS5Rretn0lcOGl+R/sBdX1q3Omk9IWsyKCwGmCdb5ED/tQzxE0hWSXqYk7dIZ626o0t1Sy1qZ6ef1sggo04W5kraDocNLd7SzF3tU5bzsrLnCWXOIpE9zB10CTBNt9CFe6EPcy4f4t5J46nWJuqOd/17CBNZLiDmjyNWJyWFmuj+ozPbxKypVGRucNX8raa/U27mqiADTeNskfceH+BEf4tGSrtaA50pgKB8tcZJ6fZr/f12Ti55FGMpidaZqoayX8NId7XyP3bZ0W501Vztrjtb4U6K/k3o6CsRl1NXwgA/xAUmfl3RqOlvdUZbGf9OWpNfreiO8os4/yeJS6DpcTt3H4cWz2XtK4501N0u6yYf4GuUoFysw1fKapBt8iCf4EPf2IX5e3ByvDUHm9QEnsoFCRplPa54cIqoSKCryPv62lx/qjna4orF4a501n3fW7C3pBB/iDYQXAgym96KkK32Ix6Yw8+8k3S7pVUqTrSqsgJRxcm+ZQQZ6+w7j/3c9/r3FlC53rzprbnfW/DtJe0s61od4pQ/xRUpTLRxCqk+YucaHeE0as+OdNcdKWiJpHuVphqJCzOy95r8huEy+8R0K80Wlm9BV6cq0FtvorFkr6R4f4l2ssBBgkI/XJHkfok//vr+z5uOSjk5/5lIiTNbr+R/9BJms7n67Y5jq9TMM8voVOw+mkwLM8l7/Ag8NzdRmSfdLut9Zc58P8VkfIlUhwKBgz/oQr5N0Xfr3fSV91FljJH1E0nxJe1Im9BocJv/3tqzK9BqkMksvY111RzvqjHXH2Bpz91tJj0p62FkTJf3Yh7hl+/8kuBBgUB1bJN3qQ5x819+DnDWHSvqwpEMkHSzpIHEO1ORvt091xroHUwnCTIH+1Mf2+a2mffgcgsNfJD0t6SlnzU8kPSnpCR/i04QVAgzq6+m0E09+FscsSXOdNQdI+oCk90vaT9L7JL1X4yev7dGiGs3TNPdlQX6XTfez+jHse6jSYaT09PJe/Qe2QL0s6QVJv5T0C0nPOWt+7kN8xlnzMx/i5u37MEGFAINme13SJh/ipsn/0Vkz+V/nSHq3pHdJeqekd2j86ondJc2WtKukt0p6iw9xVvqd+0l6jvJWL3zsOHEXfdikqgEK5XDWXJJ6xp81vhr1qsZvBvcHSb+X9DtJv5H0a43fefgNN/r0IU4EFQILAQbtah6zJM31Ib5hBcaHOOwKzF0EGCA7DT5595I+f/4NKzDOmuck/VzSM5J+pvETc1mBIcCgQUFFGj/f5VAf4sQ5MD7EvM6B+XONJ4pzO2Pdq9q0fRS5CjPd4Zss3sf2381KTWPtIemA9GcqU54Dk/4boYYAgxoEln0lfdSHaDT+jA6uQurd1ZKuogz1C1NNDS/d0c7tbBk9G9H4BQoHS/rUpP/+W0mPOmselhQl/VjjFzsQaggwKDmw7C/p4+mBkEf7ELkPDAoLDv3K4yTarH5fRc8JWsoWOrQ9JR2T/my3WeP3gLlf0n2SniXQ1DOxomah01njnDVXSPqJD/EZH+L3JZ0lbmKXxTfext4srA6rE/2GkaKuKJq913wuI2+Wualnfl/j59D8RNIVqbfyxb4ukyElqIX3OGtO8CE6SZ/0Ie5KSZD1BD1TwCnqMM2gKyENPHy0iS2zMPPSn/M1/iykOyV5SXdIepGVGQIM+g8tJ0s6yYe4hB0IZdt++GeqlYgywkORqy8lOYitrhS7Sjox/ZHGn0Z9m6RbCTPVwiGkigVKZ83pzpo7JL3gQ/yOD3FJzT7DKw345sszZ6YJMTub5LOc6Kt6uIbDSK20RNJ3NH4J9x2pR/PlnwCDZJGz5ipJ/+JD/K/pUFFdvcJw1lOvk/N0qy1lTfBZrABN9TsILNiBk/RfJf2Ls+YqZ82iHW7+CQJMO+YLZ83n06V99/sQz9H4nW/rrhEBhlWYfEJMP4Egq9+Td6Bj+2ulOZLO0fgTrR9OvXw2ZSkWy2DFm+esOceHeLYPsYnPGvoDQ5zNpJn1eSVZT8h535iuKuMAzGBB+jPmrLlG4/eT2si5Mvmb9eVT9qMKxVjsrDnPh3hywz/n/6Lx55c0QmesW/gDHsucPPsNHTO91x1/X7+frZfDOlm95+2/p5f3mGc46452XpG0W9MborOmyQ9PvVXSlT7EdUx9+eEQUv6WOmvWSfpRC8KLVONHCVRFmSsXWQSMPMNYnuGuQvd62Y29oPZOlvQjZ806Z81SzpMhwNTt28VnnDXrJd3mQzymRR+9USfxlnUuQpOeEp3lnXKBmjlG0m2S1qc5gYoQYCptqbPmQR/izT7EI1v4+VmBaWGIySt8bF8VKfuwGg+IxJCOlHSzpAedNUspBwGmahY7a+7R+IrLwhbXoXEBpswrQqabPLf/vypMsL28fhVWUPp5D5PrWtR774523kcrbbSFkm5z1tzjrFlMOYbDVUjDm+esWSFpGWedI8+AsOMkuuOVPlW8P0tda12iLYxAKyyRtMRZs1rSSh/iRkpCgCn0y5yz5hJJywkuzdcd7cwq44qkfkPMoJNyXQNOlmGDw0QowTJJy5w1qyRd4kPcRkl6xyGkwZzlrPmpD5Hw0q4Qc0oVJ+wszhGpyqGoJgQhYADLJf3UWXMWpSDA5GW+s+YuZ833fIj7UI7WuaXKk23bDhNl9fiAqqxOcffd1ttH0vfSHMMxXwJMtv3FWfOID/E4Vl1avBFUfJLhXJfeasOVRaiw4yQ94qzpctk1AWZYi501j0paQXBBVbT9hN1BwkfbD5OhdlZIepSrlQgwgxpz1vzIh3g4pcB2VVmF4aqj/HH4CCU7XON39B2jFASYXi1MT4nmJF3UOsQUGWSKWtlgBQUttNxZ87CzZiGlIMDMtKE86ENcQCnAKgLaEoZReQs0fiff5ZSCALOjvSWtcdaMseqCOk08VbgLbpGrPUW9FsEPFTXmrFmT5qxWm/XlU/Zjc5Ccs+YqLo3OZptq2wcu+wZ3vU64gx56qfpEntchpZ197ixfrzvaOUzSP7ay6VrzujCM5yWd60P0bS0AKzDSRc6aOwgvGGISqsXhxkGDSNWv3Jn8wMep7lQ8yOcuMLT9I3sQBrSPpDucNRcRYNpnN0k3OWsu5ZARhvRIFd5E3oeS6nIZ8uQwk/X7zXj1hXNfkIVLnTU3pTmtVdp6COlQZ831kg4jvGS/TbX1gzf9UFLWgajMIDfoZ8qqdt3RzmuS3trmRsEhpMw9LukMH+ITbfnAbVyBWZquMiK8IFN1+UadZeioyqpMVu+jiPCSvJU9Bhk7TONXKS0lwDTTBc6a23yIc9jW0dQQU1aYKDrMZPl6M50rw6Ej1MQcSbc5ay5ow4dt0yGkMWcNN6YrYJuiBNU4nFTkoaRh30tZwayX95VxeDlA0v9gD+EQUgFW+RBHm/wB27ICcx3hBUXqjnZKfw9Vecry9vey459efy6vVZ2Szt8hvKAoy5011zX5A+7S8AF8m6QfOGsc4QUFmyWp9G+Y2156dNqJevuVOlUMWHnpJ7hw6Ag1d4az5n/1IX5a0itN+3BNXoHZS9JawgvK0saTepv0WQkvaAjnrFmb5kQCTA3sJ+luZ80iwgvaHmJ6OQRT9IMfqxxesj5kRXhBBSxy1tyd5kYCTIV9UNJdzprDCS8gxPS3otDUINNPeGni2AOSDnfW3JXmyEZo2lVIB0ryzpq5hJfytilKMLW63OiuyAm+Sp+T8FIsrkIqzWYfopO0iQBTHR+UFAgvBJiKW94Z647VPchUJfhk9RkyPmT0D5I+xqZOgKl4iLGSfkqAKd9+Gj9sdDDhhQBTA/+pM9at1P0Z2nQib57BqjvaOVfS1WziBJgaeMqHeLyk5wgw5dlL4yfscs5L+Q1JPkQCTI+qckipjQEnjxUhDhkRYGroMR/icZJequObr/t9YN4m6YeEF9RRd7Qzqy4hptcJv2pBp6hzdggvqKnDnTU/9CEuUQ3vE1P3APMDLpVG3UOMpA2dse4RTfg8RT3puionE3dHOwslPcSWjBpb5Kz5gQ/xhLq98TpfRn0dN6lDQyzgG/zUIaWoxwoMET4JL2gCV8fHDtR1BWbMWXMG4QVNkibE/7cz1v3fqUalx+mvJNF80DRnOGterNMDIOu4AnOBJB7MiKb6GKsxlQ+ZNB801XJnzQUEmHwslXS5s4bNDI2fKAkyjAdQgsudNUvr8EbrdAjpUEk3pEt12cTQpm/8tbrkuon1B1rmBklHSXqCADO83SRd76yZQ3gBQQYEFyBXc5w11/sQj5T0x6q+ybocQvq+s+YwwguYWDuzuqOdBVQit/oeQHgBJEmHOWu+X+U3WIcVmIucNcsIL8CER9Iku29nrPsLypFNMKQKwJssc9b8fz7Eywgw/XOSLmUbAqa0hUNLBBcgZ5dK+kdJngDTu70lXcVJu0BfE/GKzli3S0UILUBWnDVX+RCPkPRCld5Xlc+B+a6zZh/CC9CXlek8mQMoxZuDC+EFGMg+zprvVu1NVfVp1MsljbHN1C6l8zTqavo3nbHuU20NLQx/ZfsFhz3rZ9SHuKoqb6aKh5AWavxRARw6ArLxT5Mn8iafL9Md7Zwp6XqGHMjFmKQHJK0nwEztCsILkOskP3lV4u2SzpH0zRp/JFZZgII4a67wIX6kCu+laufAjDlrFhBegML8XtJ/rnEIILwAxVrgrKnEKR5VCjCLNX7uCwAAqK7lac4mwCTf5NARUKpZvF8AvXDWlH7YuSoBpuusOZzwApTuH2ryPp9iqIBSHe6sKfWeU1UIMPMlrWBbACrhYzV5n/MYKqB0K9Ic3toA8zUOHQGVMov3B6AXzpqvtTXAnCXpODYBAABq6bg0l7cqwMyWtJLVF6CSZvG+APTCWbMyzemtCTCXSOJZRwB69TIlACppH2fNJW0JMPMkLXfWMOxAdVVttWMOQwJU1nIVfHJ9WQFmBYeOAPThYEoAVJuzptArissIMIslLWOogVqoyirMPzEUQOUtU4F36C0jwHyF1RegVh4hRAHohbPmK00NMEslLWGIgVpZQAkA9GhJmusbF2C+xOoLUEtlPWKA1RegZpw1X2pagPmMpIUMLVBLH6MEAHq0MM35jQkwX2D1Bai1nxf8eqy+ADXlrPlCUwLMUklHMqRAre1PCQD06EjlfC5MUQHmfFZfgEY4t6DXYfUFqDlnzfl1DzCLJR3DUAKNcHUBr/EPlBlohGOU431higgw50li9QVojrxXRzhhGGgIZ815dQ0w8ySdzDOPAABopZOV0zOS8g4w50isvgANlNcVBpz7AjSMs+acugWY2ZLOZvUFaKTLKQGAHp2dMkFtAsxZkvZg3IDGyvq+MKy+AM20R8oEtQkwZ3LpNNBo+1MCAL1w1pxZlwCzSDwADmiDrFZhWH0Bmm1BygaVDzCnS5y8C7TA/pQAQC+cNadXPcDsIuk0Tt4FAACTnJYyQmUDzKmS5jBOAHrE4SOgHeakjFDZAHOKxOEjgAACAG/krDmlqgHmPZIch48AAMBUGSZlhcoFmJMZGwAAkHdWyDrAnCRx+Ahoob8Z8O9x+AloGWfNSVULMO+RtITDR0Ar/TdKAKBHS5TBYaQsA8wJjAkAACgiM2QZYJzE4SMAADBDYLDGVSXA7CLpkxw+Alrtoj5//m8oGdBan9SQN7XLKsAcL2lXxgNota/1+fOcNwO0164pO5QeYI6VOHwEAAD6yw5lB5gljAMAAOiVs2ao7JBFgNlf0jzOfwEAAH2YpyGeaJ9FgPk4YwAgmZXxzwFotoEzRBYB5miJ818AAEB/nDVHlxpgOHwEAAAGyRBlBZh9Jc2l/gAAYABzU5YoPMB8lNoDAICis8SwAYZjRwB2dBklAJB3lhg2wHxE4gReAG9w8Qz/n0cIAJjgrPlIGQFmPifwAugTjxAA8IYsUXSAOUjSntQdAAAMYc+UKQoLMIdScwAAkIG+M8UwAebD1BsAAGSg70wxTIA5ROIEXgAAMBxnzSFFBpiDKTmAneBZRwByzRSDBphZkg7iCiQAfbqIEgCYwkH9fvEZNMDMVTbPUQLQLl+jBAB2kkfm9vsXBnEAtQYAABnqK1sMGmA+QJ0BAECG+soWgwaY91NnADP4FiUAkFe2GDTA7CdxCTWAaf0HSgCg32yRd4B5H3UGAABZcdb0lS0GDTDvpdQA+sS9YQBkli0GDTB7cw8YAACQob3zDjBzJO1BnQEAQIb2SBkjtwDzbmoMAABy0HPGGCTAvIv6AgCAHPScMQYJMO+kvgB6dBklAJBHxhgkwLyD+gLo0cWUAEAeGWOQAPN26gsAALLmrOk5YwwSYHaXuAsvAADI3O55BpjZ1BdAnx6hBACyzBiDBJhdJYkb2QHow99QAgC9Zoy8AsxbqS+APv0TJQCQZcYYJMC8hfoC6APPQAKQecbYhWaELDlrXqcKmOQSSfIhXkIpAMx0AZCzpueMMUiAYYICQL9ArhMZ6Bl5BJg/U18A9AsAZfaMQQLMn6gvAPoFgDJ7xiAB5lWJ5T8AvfcLAJhJuj1Lzz1jkKuQtk16IQCYqV9sowwA+skYvRhkBeYP1BcA/QJAltKRnZ57xiArML+nzAD66Bf0DAAzSkd2eu4Xg6zA/I4yA6BfACizZwwSYH5DfQHQLwCU2TMGCTC/pr4A6BcAyuwZgwSYX1FfAPQLAGX2jEFO4t0q6WXuAwNgBi+nfrE1/TMA9NIzcgswkvQCdQbQR5+gZwDINFsMGmB+SZ0B9NEn6BkApuVD7KtPDBpgfkGpAfTRJ+gZADLNFoMGmOckHicAYOY+McU/A8BMPSO3APNz6gyglz6RTvinZwDINFsMGmCeoc4Aeu0Tzhp6BoCdSkd0+uoTgwaYn1FuAH30CXoGgEyzxaABZrOkv3AvGAA78ZfUJ97QMygLgB57Rm4B5nVJT0ucyAtgSk+nPvGmngEAPfSM3AKMJD1FvQH00R/oGQCm5EPsuz8ME2B+QskB9NIf0uFmegaAzDLFMAHmSeoNYLr+MPk8OWcNPQPAm6RTUfruD8MEmCcoO4A++gM9A0BmmWKYAPO0pN9yJRKAHfxWU5+w+3T6fwDQS8/ILcBI0qMSVyIBeHNf2FH6svMo5QGwQ28YqC8MG2AepvQA+ugL9AwAE9ICyEB9YdgAw/EjAFP2hakOLztr6BkAMskSwwaYH1N3AH30BXoGgEz6wrABZoukzZzICyDZnPrCtD2DMgHosWfkFmAk6X6JE3kB/Gs/2Jn0Zed+ygQg9YSB+0FmAQYAtveD6VZlnTX0DADbFz5KDTD3zdSwALTGfRn9DAB6Ru4B5llJGxkDoPU2pn5AzwAwIx9irz0jtwAjSWslzoMBWm5tj02r558FQM/IO8DcwzgArXfPpIAyLWcNPQNosbTgMVQfyCrA3CXpVc6DAVrr1dQH+uoZlA2gZ5QdYF6TdOekVAWgXe5MfaDvngGgfXyI/faM3AKMJHmGBGhvP0pNqdfmJWcNPQNoobTQMfT+n2WAuYNhAVrrjoL+DoD29ozcAsyLktamb1YMDdAea9P+3xcf4oviaiSgdXyIA/WMPAOMJN3G0ACtc1tqSn3/RWcNPQNokbTAkcl+n3WAuXXQRgagtm4t6e8CaF/PyC3AvKh0Yg6HkYBW8BpiKTgdRuJkXqAtDSPEoXpGngFGkm5miIDWuDk1pYF/gbOGngG0QFrYyGx/zyPA3CRpKyfzAo23Ne3vmfQMygnQM8oOMK9JupFxAhrvRg15IypJ8iHSM4CGc9bIh5hJz8gzwEjSDQwX0Hg3pACSRXOjZwAt6RlVDzAPSNrAYSSgsTak/TwTPsQH0u8E0EA+xEx7Rp4BRpKuY8iAxrouNaXMfqGzhp4BNFBayMh8/84zwFwr6WXuCQM0zstp/86lZ1BegJ5RdoDZJumaSekLQDNcI2lb1l9OfIjbnDXXUF6gOdLJu9ekTFCbACNJV6fGxCgCzXF1TX83gAb1jLwDzEalWwazCgM0wq1pv86FD3GiZwCot7T6klvPGCngM1zJMAKNcWUKGnk2PXoG0LCeUdcAs07SvVxSDdTevWl/zpUPcV16LQA15kPMtWeMFPQ5vs1QArX37dSUcn8hZw09A6ixtGCR635cVIBZI+khVmGA2noo7cdFfXNbk14TQA35EHPvGSMFfp5vMaRAbX0rNaUiv8HRM4AaSgsVue+/RQaYWyStZxUGqJ31af8t+hvcLem1AdSID7GQnjFS8Of6BkML1M43UlMq45scPQOokbRAUch+W3SAWSNpLaswQG2sVYHnvuysZzAMQD3Ciw+xsJ4xUsJn/DrDDNTG16Xy7qadvuzQM4Ca9YymBph1klazCgNU3moVcN+XHkLMuvReAFRUWn0ptGeMlPRZV5b5rQ5AvfZTZ81KhgOoR89oeoDZKGnV9tQGoHJWSdpYlS8ZPsSNzppVDAtQPWn1ZZVyfE5alQKMJF0i6XkOJQGV83zaP6vmkvTeAFSID7GUnlFmgNkmaQVDD1TOCknbqnaI14e4zVlDzwAqJC1ArEhzemsCjCRdK+luVmGAyrg77ZdV/aZ3bXqPACoQXnyIpfWMkQrU4KupMbE1AOyPvTTNrzJMQLV6RlsDzKNKZy6zCgOUaqWkR6v+ZcKH+ChXJQGlf5GQD3FlmsNbG2AkqSPpMQ4lAaV5LO2HddFJ7xlAOV8kSu8ZIxWqxxdTUdgyAPa/mZqnnDVfZNiA4qWFhtL3vyoFmHXi3jBAGVZJWle3Lw8+xHXcGwYoPryke76UfpfukYrVZlTSBg4lAYXZkPa7WvIhjqbPAKCY8FKZnjFSwRpdkBoTWwvA/tZLU72AYQSK7RkEmKmt357uWIUBcjUqaX3dvyz4ENc7a0YZTiDXLwrbVzzXE2Cmt0rS7RxKAnJze9rPGsGHuMpZczvDCuQWXirXM0YqXLPPiWclAXl4Pu1fTTtU+znxrCQgjy8IEz2DANObFySd28AmC5TtXEkvNG2/8iG+4Kw5l+EFspMWEM5NczIBpp+eJOniSUUEMJyLJfmmfinwIXpnzcUMM5BNePEhXpzm4soZqUENL5O0mkNJwNBWp/2p0XyIlzlrVjPcwNDhpdI9Y6QmtfyspMcJMcDAHk/7USsOyfoQP5s+M4DBwstEzyDADOePks6QtJUQA/Rta9p//tii88n+6Kw5I312AAP2DAJMNp6QdPr2b5CEGKBnp0t6om0nw/sQn3DWnM7wA71Lqy+npzm30kZqVts1ki5kEwN6dqGkNW29ks+HuMZZQ88Aeg8vF6a5tvJGaljjKyStYhUGmNEqSVe0/TYEPsQreOgj0FN4WZXm2FoYqWmtRyVdT4gBdup6SaPcQ2kixIw6a66nEsBOw8v1qtmDXUdqXPMzle5nQYgB3jhfp/0DbwwxZzprPJUA3hReatkzRmpe+09LeoAQA0x4IO0X3MF66hDzaWfNA1QCmAgvEz2DAFOsVyR9StJjhBhAj6X94RXCy857hg/xU86axygFCC9xomcQYMrxkqSlkp4ixKDFnkr7wUuEl5l7hg9xaaoZ0NbwMtEz6vo5RhoyHs9J+mtJmwkxaKHNaft/jvDSf8+gFGgbH+JEz6jz5xhp0Jj8VJIjxKCF4cVJ+inhpf+e4axxhBi0RZoXJ3pG3T/PSMPGZ5MkKw4noR2eStv7JsLLwN9EN0myzhoOJ6Hx4SUdNrJprqy9kQaO008lHS9O7EWzPZa2c1ZeMugZPsTjObEXDQ8vEz2jKZ9rpKHj9Zyk48Ql1mimB9L2zTkvGfYMH+JxXGKNhoaXiZ7RpM820uBxe0nSEnGzOzSLl7TEh8jVRjn0DB/iEm52h4aFF5/mwpea9vlGGj5+r0g6QTx2oJiZlQk1b9dLOsGH+AqlyK9n+BBP4LEDaEh4uT7NgY3sGSMtGcszxQMgUW+rJJ1JSCwsjJ/JAyBR8/CySg1/pMhIi8Z0VNKF2ycAggxq5ELxYMYyQsyos+ZCKoEahpcLVbMHMxJgZnaFpJMkbWU1BjWwNW2vVxBeSgsxVzhrTkpjAVQ6uDhrtvoQT0pzXeONtHCc10g6StLjhBhU2ONpO11DeCk9xKxx1hzlrHmcaqCq4cWH+LgP8ag0x7XCSEvH+wlJR0paTYhBBa2WdKQP8QnCS2VCzBM+xCOdNaupBioYXlanOe2JNn32kRaP+x8lnSrp4u0hhiCDCrhY0qk+xD9Siur1DB/iqc6aiykFKhReLk5zWet6xqwvn7IfW8H4cyGukrRP2iCoyBA7FAbyvKRzle5bhMpv507SVT7EfagGSuqzz/sQz9X4vaFaiQDzr/aW9F1JJxJiCDAFu13S53yIL1CKevUMZ813fYgnUgoU2WN9iLdL+pykVveMETaHCS9IWqpJl6syGaMAo5KWEl7q2TN8iEudNaOUAgWGl9E0V7W+ZxBg3myVxq/+2MAJvsjRhrSdrWK1r97SDcOOctZsoBrIK7ikOemoNEdB0lsWHbInVXiz/ynpv0jafdPmLUc5a3Tg3H21afMWKjODA+fuSxF6C8mn+BD/J9tUc3rGps1b/ouzZvdNm7ccRTmQZXhJIfmUNDchYQVmeqOSPuFDfIzVGGTgMUmfEHfVbay0vP8JZ81jVAPDBhdJj/kQP6EW3FWXAJOPdZLmS1rJuTEYwkpJ832I6wgvze8ZPsT5zpqVlAKDhhcf4so096yjIgSYYXUkHSHpblZj0Ie703bTIbi0iw+x46w5wllzN9VAr8ElzTFHpDkH0+Ay6sGclb5Rc9+YqXdAjN/XZYWka9k+4Kw5S+OruNw3Bjvrm8/7EFdIupaKEGDyNlvSJZKWb5+0magIMMkqSZf4ELdRCkzuGc6aS3yIyykFJvfMdJLuJZLoGQSYQs1L37SXEWRaH2BWp2/ZG9ktMF3PcNas8CEuoxStDy6rNb6aT88gwJRqsaSvSFrS5iDT0gCzVtLXNX7yJnsCeu4Zzpqv+BCXUIrWBZeJnkFFCDBVslTSlyQtbOP5MS0LMOslfUPSGoILhukZzpov+RAXUorGB5eJnkFFhsdVSNlbo/E7rJ7iQ3yohZN6Gzyk8ZtKHeVDJLxg6J6R7rB6irPmIcrRyC91D/kQT0lzA+ElI6zAFPDtStL5ko5pw4pMw8PavZK+LVZckO8+tFTS+T7EY6hG7XvhvT7EbxNaCDB1t1jSeZJObnKQaWiAuVXSleIcFxTcM5w15/kQT6YU9eqBPsSJnkFFCDBNMk/SOZLOdtbsITXrZN8GBZiXJV0j6WquKkLZPcNZc46ks32Ie1COyva+l32I10i6WlxVRIBpuNkavyHemZIWNOXKpQYEmA2SrtP4Dei4JwMq1TPSDfHO9CEuoBzV6Hc+xImeIe7jQoBpoUWSTpd0mrNmTp2DTE0DzFZJN0q6wYf4AJsj6tAznDWnSzrNhziHchTe47b6EG+UdIMkegYBBpJ2kXSqxq9wcXVclalZgPGSbpZ0kw/xNTY/1LVnOGtO8SE6ypFvb/MhTvQMSfQMAgx24j2STpZ0kmp0c7waBJi1km6TdKsP8UU2MzSpZzhrTpZ0EjfHy66XpZvO3abxk/npGQQYDBBmTpDkJH3SWbNrVcNMBQPMq5Lu1Phqyx2EFrQozEz0DB/irpSk5/71qqQ702rLHYQWAgyys4uk4yUdK2mJxq9QqEyYqUiA2ajxlZZ7fIh3iaVe0DOOd9YcK2mJD3EeJXlTz9qYVlrukUTPIMCgIPtL+rikoyUd7ayZu/1/lBFqSgowmyXdL+l+H+J9kp5lswCm7xnOmqNT35jbpvsbpR612Yd4f+ob9AwCDCpiX0kflWQkfUTSfGfNnkUFmgICzG8lPSrpYUnRh/hjSVsYdmC4nuGsmegZPsQ9GxRWfivpUR/iw5KiJHoGAQY1cpCkQyV9WNIhkg521hyk9CysLINNhgHmL5KelvSUpJ9IetKH+ET6bwAK6BnOmome4UOc6BkVDSoTPcOH+BNJT0qiZxBg0MSxlzRX0gGSPiDp/ZL2k/Q+Z817Je0taQ8fovo5x6aPAPOypBck/VLSLyQ950P8uaRnJP1M44eFXmeYgOr2DGfNfpLeJ+kNPSOLQLL992z/Z2fNRM/wIf5C0nOS6BkEGGBKcyS9W9K7JL1T0jskvV3S7hq/k/Cukt4q6S2pub0u6c+S/qTxM/m3SfqDpN9L+p2k30j6taRfafzmcQDoGfQMDGQXSoBpbE1/nqUUAOgZqJIRSgAAAAgwAAAABBgAAAACDAAAIMAAAAAQYAAAAKb1/wNfE19gZrXoNQAAAABJRU5ErkJggg==" alt="PSHS"></div>
  <div class="author">Philippine Science High School<span>Cagayan Valley Campus</span></div>
@@ -1989,7 +2141,7 @@ function syncClasses(){
   book.classList.toggle('lastSpread',mode==='spread'&&cur===N);book.classList.toggle('peekOff',mode==='single'&&cur===0);stacks();
 }
 function finishTurn(done,s){restAll();refreshVis();syncClasses();updateUI();
-  if(done)sparkle(s>0);busy=false;if(pending!==null){const p=pending;pending=null;goTo(p);}}
+  if(done&&!vigilKey)sparkle(s>0);   /* no sparkles on a memorial spread */busy=false;if(pending!==null){const p=pending;pending=null;goTo(p);}}
 /* one or many turns: every page on the way is seen turning; a long jump riffles the first few and lands with the last. 500 ms at most. */
 async function goTo(t){
   t=Math.max(0,Math.min(MAXC(),t));
@@ -2082,6 +2234,76 @@ function typeSince(el){
     if(i<full.length)el._ty=setTimeout(step,full[i-1]===' '?140:55+Math.random()*60);else el._ty=setTimeout(()=>l.classList.remove('typing'),2200);};
   el._ty=setTimeout(step,5600);
 }
+var vigilKey='';
+/* ===================== in memoriam: arriving at her page =====================
+   A pressed leaf lies on the page, over the candle, as if kept there. The room goes quiet; a breath of wind crosses the screen
+   (thin streaks, the room's embers drifting with it); the leaf trembles, lifts and is carried away, fluttering and tumbling the
+   way a falling leaf does; the black ribbon on her portrait sways and settles; a light passes over the portrait; then the candle
+   lights itself, slowly: the wick glows, a thread of smoke, a small blue flame that grows and warms to gold, and the paper around
+   it warms with the light. Last come the words. The candle then keeps burning for as long as the page is open. */
+const WIND={v:0},VT=[],LF={stop:false},VB={bell:false};
+const vt=(f,ms)=>VT.push(setTimeout(f,ms));
+function windLayer(){let w=$('mwind');if(!w){w=document.createElement('div');w.id='mwind';w.setAttribute('aria-hidden','true');document.body.append(w);}return w;}
+function vigilEnd(){VT.forEach(clearTimeout);VT.length=0;LF.stop=true;WIND.v=0;VB.bell=false;const w=$('mwind');if(w)w.innerHTML='';
+  document.body.classList.remove('vigil','leafgone','lit');book.querySelectorAll('.pg.vigil-in').forEach(el=>el.classList.remove('vigil-in'));}
+function vigilBegin(fresh,cand){
+  const B=document.body;
+  if(fresh){vigilEnd();B.classList.add('vigil');void book.offsetWidth;
+    book.querySelectorAll('.gcap.inmem,.memblk').forEach(el=>{const pg=el.closest('.pg');if(pg)pg.classList.add('vigil-in');});}
+  if(reduced){B.classList.add('leafgone','lit');if(!VB.bell){VB.bell=true;SFX.play('vigil');}return;}
+  if(cand&&!B.classList.contains('leafgone')){
+    vt(()=>{SFX.play('gust');windStreaks(1);},450);
+    vt(leafFly,620);
+    vt(()=>B.classList.add('lit'),2900);
+    vt(()=>SFX.play('catch'),3950);
+    if(!VB.bell){VB.bell=true;vt(()=>SFX.play('vigil'),4700);}
+  }else if(fresh){
+    vt(()=>{SFX.play('breeze');windStreaks(.55);},400);
+    if(!VB.bell){VB.bell=true;vt(()=>SFX.play('vigil'),2300);}
+  }
+}
+/* the wind: thin curved streaks crossing the screen, and the room's embers pushed along */
+function windStreaks(k){
+  const w=windLayer(),W=innerWidth,H=innerHeight,n=Math.round((PHONE()?6:11)*k)+2;let h='';
+  for(let i=0;i<n;i++){const y=H*(.12+.76*(i+Math.random()*.7)/n),a=14+Math.random()*30,d=(1.25+Math.random()*.9)/Math.max(.65,k),dl=Math.random()*.95;
+    h+=`<path d="M-80 ${y.toFixed(0)}C${(W*.26).toFixed(0)} ${(y-a).toFixed(0)} ${(W*.52).toFixed(0)} ${(y+a).toFixed(0)} ${(W*.76).toFixed(0)} ${(y-a*.4).toFixed(0)}S${(W+60).toFixed(0)} ${(y+a*.5).toFixed(0)} ${(W+140).toFixed(0)} ${(y+a*.2).toFixed(0)}" pathLength="100" style="animation-duration:${d.toFixed(2)}s;animation-delay:${dl.toFixed(2)}s;stroke-width:${(.6+Math.random()*.9).toFixed(2)}px"/>`;}
+  const g=document.createElement('div');g.innerHTML=`<svg class="mstreaks" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${h}</svg>`;const el=g.firstChild;w.append(el);vt(()=>el.remove(),4400);
+  const t0=performance.now(),tick=()=>{const u=(performance.now()-t0)/3000;if(u>=1||!vigilKey){WIND.v=0;return;}WIND.v=Math.sin(Math.PI*Math.min(1,u*1.25))*2.6*k;requestAnimationFrame(tick);};requestAnimationFrame(tick);
+}
+/* the leaf is lifted off the page and carried away. Falling leaves (and paper) swing side to side ("flutter"), roll over while
+   drifting ("tumble"), and rise a little at each turn; this one does the same while the gust carries it up and off the screen. */
+function leafFly(){
+  const B=document.body;
+  const src=[...book.querySelectorAll('.mleaf')].find(el=>{if(el.closest('.off'))return false;const r=el.getBoundingClientRect();return r.width>2&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;});
+  if(!src){B.classList.add('leafgone');return;}
+  const r=src.getBoundingClientRect(),el=document.createElement('div');
+  el.className='mleaffly';el.style.cssText=`left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px`;
+  el.innerHTML=src.innerHTML;windLayer().append(el);B.classList.add('leafgone');LF.stop=false;
+  const W=innerWidth,H=innerHeight,t0=performance.now(),ph=Math.random()*6.28,om=4.6+Math.random()*1.1,D=Math.PI/180;
+  let x=0,y=0,vx=0,vy=0,last=t0,spin=0;
+  const step=now=>{
+    if(LF.stop){el.remove();return;}
+    const t=(now-t0)/1000,DT=Math.min(.12,(now-last)/1000);last=now;
+    let rz,rx,ry,lift,sc=1,op=1;
+    if(t<.8){const u=t/.8;                      /* the wind gets under it: it trembles, and its far end lifts */
+      rz=Math.sin(t*39+ph)*2.2*u;rx=Math.sin(t*21)*6*u;ry=-30*u*u;lift=7*u*u;x=u*u*6;y=-u*u*4;}
+    else{const q=t-.8,g=Math.min(1,q/1.2);
+      const fl=Math.sin(om*q+ph);
+      for(let i=0,n=Math.ceil(DT/.02),dt=DT/n;i<n;i++){   /* small steps, so a slow frame does not change the path */
+        vx+=(Math.min(W,1500)*.23*(.3+.7*g)-vx)*Math.min(1,1.6*dt);
+        vy+=((-240*Math.exp(-q*.55)+25*(1-Math.exp(-q*.55)))-vy)*Math.min(1,2.2*dt);
+        x+=vx*dt;y+=(vy+fl*70*Math.min(1,q*1.5))*dt;
+        spin+=(140+150*g)*dt;}                    /* tumbling over */
+      rz=fl*30+q*20;rx=Math.sin(om*.5*q+ph)*58;ry=-30+spin;lift=7+Math.min(30,q*16);sc=1+Math.min(.3,q*.1);
+      if(q>3.2)op=Math.max(0,1-(q-3.2)/1);
+      if(r.left+x>W+40||r.bottom+y<-40||op<=0){el.remove();return;}}
+    const face=Math.abs(Math.cos(ry*D)*Math.cos(rx*D));   /* turned edge-on or face-away, it catches less light */
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(lift*3).toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    el.style.opacity=op.toFixed(3);
+    el.style.filter=`brightness(${(.7+.3*face).toFixed(3)}) drop-shadow(${(1.5+lift*.4).toFixed(1)}px ${(2.5+lift*.7).toFixed(1)}px ${(1.8+lift*.55).toFixed(1)}px rgba(30,16,6,${Math.max(.12,.4-lift*.008).toFixed(3)}))`;
+    requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
 function updateUI(){
   const atBack=cur===N+1,inBack=mode==='single'&&cur===N;   /* inBack: the inside of the back board, one tap before the book closes */
   prevB.disabled=cur===0;nextB.disabled=false;
@@ -2094,9 +2316,13 @@ function updateUI(){
   [...tabsEl.children].forEach((b,i)=>{b.classList.toggle('on',i===on);b.setAttribute('aria-selected',i===on);});
   const act=tabsEl.children[on];if(act&&tabsEl.scrollWidth>tabsEl.clientWidth){tabsEl.scrollTo({left:act.offsetLeft-tabsEl.clientWidth/2+act.offsetWidth/2,behavior:reduced?'auto':'smooth'});}
   jumpEl.value='';fitChap();   /* the name list always reads "Find a name"; the caption above says where you are */
+  /* In memoriam: on arriving at the spread of a batchmate who has passed, the room dims, a soft bell sounds once and the page comes
+     to light piece by piece (a light passes over the portrait, the ribbon settles, the candle is lit). On leaving, the room returns. */
+  const memPg=pgs.filter(k=>PAGES[k].mem),memKey=memPg.join(',');
+  if(memKey!==vigilKey){const was=vigilKey;vigilKey=memKey;if(!memKey)vigilEnd();else vigilBegin(!was,memPg.some(k=>PAGES[k].cand));}
   const isG=mode==='spread'&&pgs.length&&GRADS.includes(pgs[0]);
-  if(isG){const top=zoomwrap.getBoundingClientRect().top,z=Math.max(1,Math.min(1.2,(innerHeight-top-8)/PH));zoomwrap.style.setProperty('--z',z.toFixed(3));}
-  zoomwrap.classList.toggle('z',!!isG);book.classList.toggle('nofold',!!isG);stage.classList.toggle('gz',!!isG);
+  /* the Graduates spread is shown at the book's normal size (no enlarging) */
+  zoomwrap.classList.remove('z');book.classList.toggle('nofold',!!isG);stage.classList.remove('gz');
   const wasOpen=stage.classList.contains('opened');stage.classList.toggle('opened',cur>0);$('bookwrap').classList.toggle('closedHint',cur===0);
   if(wasOpen!==(cur>0)||isG!==stage.classList.contains('gzPrev')){stage.classList.toggle('gzPrev',!!isG);if(wasOpen!==(cur>0)||isG)setTimeout(wallRefresh,isG?1200:300);}
   const onCounter=pgs.includes(1);book.querySelectorAll('.since').forEach(el=>{if(onCounter){if(!el.classList.contains('play')){void el.offsetWidth;el.classList.add('play');typeSince(el);}}else{el.classList.remove('play');untype(el);}});   /* no book open, no buttons; a hint under the closed cover instead */
@@ -2288,7 +2514,7 @@ function emberTick(){
   for(let i=EM.length-1;i>=0;i--){const m=EM[i];m.life++;
     if(m.m){m.a+=m.w;m.k+=m.dk;m.dy+=m.vy;m.x=MG.cx+Math.cos(m.a)*MG.rx*m.k+Math.sin(m.life*.013+m.ph)*6;m.y=MG.cy+Math.sin(m.a)*MG.ry*m.k+m.dy;}
     else{if(m.b){const d=m.max>85?.992:.965;m.vx*=d;m.vy*=d;m.vy-=m.max>85?.002:.01;}else{m.vy-=.0006;}
-    m.x+=m.vx+Math.sin(m.life*.02+m.ph)*(m.b?.22:.11);m.y+=m.vy;}
+    m.x+=m.vx+Math.sin(m.life*.02+m.ph)*(m.b?.22:.11)+WIND.v*(m.b?.55:1);m.y+=m.vy-WIND.v*.12;}
     const a=Math.sin(Math.PI*Math.min(1,m.life/m.max))*(m.b?.95:m.m?.9*(.6+.4*Math.sin(m.life*.3+m.ph)):.75);
     const halo=m.m?(m.gold?'255,210,110':'120,170,255'):m.b?'246,223,160':(m.blue?'90,140,255':'255,110,60'),core=m.m?(m.gold?'255,245,215':'220,235,255'):m.b?'255,240,200':(m.blue?'190,215,255':'255,215,150');
     ecx.fillStyle=`rgba(${halo},${(a*(m.m?.14:.18)).toFixed(3)})`;ecx.beginPath();ecx.arc(m.x,m.y,m.r*(m.m?6:4.5),0,6.283);ecx.fill();
@@ -2305,9 +2531,10 @@ const FL=[];let floatOn=false,queue=null,lastSpawn=0;
 function nextPerson(){if(!queue)queue=P.filter(p=>p.photo).sort(()=>Math.random()-.5);return queue.pop();}
 function mkFrame(){
   const p=nextPerson();if(!p)return null;const a=document.createElement('a'),s=PHONE()?30+Math.random()*6:56+Math.random()*24;   /* phones: small frames, so the book stays the focus */
-  a.className='pf';a.style.setProperty('--s',s.toFixed(0)+'px');a.dataset.go=p.id;a.innerHTML=`<img src="${p.photo}" alt="${esc(first(p))}"><b>${esc(first(p))}</b>`;
-  a.title=p.name;a.style.opacity='0';$('float').append(a);
-  return{el:a,x:s+Math.random()*(innerWidth-2*s),y:innerHeight+s+10,vy:-(16+Math.random()*12),ph:Math.random()*6.28,sway:1.5+Math.random()*2.5,s,rot:(Math.random()-.5)*6};
+  const mem=MEMORIAL[p.id];   /* a batchmate who has passed rises more slowly, in a soft candle-coloured halo, with the black ribbon */
+  a.className='pf'+(mem?' mem':'');a.style.setProperty('--s',s.toFixed(0)+'px');a.dataset.go=p.id;a.innerHTML=`<img src="${p.photo}" alt="${esc(first(p))}">${mem?RIBBON:''}<b>${mem?'In loving memory · '+esc((p.nick&&p.nick[0])||first(p)):esc(first(p))}</b>`;
+  a.title=mem?'In loving memory: '+p.name:p.name;a.style.opacity='0';$('float').append(a);
+  return{el:a,x:s+Math.random()*(innerWidth-2*s),y:innerHeight+s+10,vy:-(16+Math.random()*12)*(mem?.62:1),ph:Math.random()*6.28,sway:1.5+Math.random()*2.5,s,rot:(Math.random()-.5)*6};
 }
 let lastF=0;
 function frameTick(now){
@@ -2329,6 +2556,40 @@ function frameTick(now){
 function startFrames(){if(floatOn)return;floatOn=true;requestAnimationFrame(frameTick);
   $('float').addEventListener('click',e=>{const a=e.target.closest('.pf');if(!a)return;SFX.play('tap');openPerson(a.dataset.go);});}
 
+/* ===================== the dome: the room's lines carried over the whole sky ===================== */
+/* While the camera tilts up from the fire, the wall's own panels would show where they end. So for that move the grid is drawn
+   on a canvas instead, in every direction: the same eye, the same perspective and the same lines as the wall (the two coincide
+   where the wall is), with the parallels carried on, evenly, down to the pole the fire stands on. No edge anywhere. */
+const DOME={cv:null,c:null,W:0,H:0};
+function domeOn(){
+  if(WALL.phone||!WALL.el)return false;
+  if(!DOME.cv){const cv=document.createElement('canvas');cv.id='dome';cv.setAttribute('aria-hidden','true');const bg=$('bg');bg.parentNode.insertBefore(cv,bg);DOME.cv=cv;DOME.c=cv.getContext('2d');}
+  const d=Math.min(2,devicePixelRatio||1);DOME.W=innerWidth;DOME.H=innerHeight;DOME.cv.width=Math.round(DOME.W*d);DOME.cv.height=Math.round(DOME.H*d);DOME.c.setTransform(d,0,0,d,0,0);
+  DOME.cv.style.opacity=1;WALL.el.classList.add('domed');return true;
+}
+function domeOff(){
+  const cv=DOME.cv;if(!cv)return;DOME.cv=DOME.c=null;
+  cv.style.opacity=0;document.querySelectorAll('.wall.domed').forEach(w=>w.classList.remove('domed'));setTimeout(()=>cv.remove(),1900);
+}
+function domeDraw(tilt){   /* tilt: the wall's extra turn in degrees (-90 = the room straight overhead, 0 = in its place) */
+  const c=DOME.c;if(!c)return;
+  const W=DOME.W,H=DOME.H,P=WALL.P,cx=W/2,cy=H/2,D=Math.PI/180;
+  const th=(WALL.rx+tilt)*D,be=WALL.ry*D,ct=Math.cos(th),st=Math.sin(th),cb=Math.cos(be),sb=Math.sin(be);
+  /* a direction (a: around, p: down from the wall's middle line) to the screen, exactly as the wall's CSS transform does it */
+  const pr=(a,p)=>{const cp=Math.cos(p),x=cp*Math.sin(a),y=Math.sin(p),z=-cp*Math.cos(a),x1=x*cb+z*sb,z1=-x*sb+z*cb,y2=y*ct-z1*st,z2=y*st+z1*ct;
+    if(z2>-.06)return null;const k=P/-z2;return[cx+x1*k,cy+y2*k];};
+  const path=pts=>{let pen=false;for(const q of pts){if(!q){pen=false;continue;}if(pen)c.lineTo(q[0],q[1]);else{c.moveTo(q[0],q[1]);pen=true;}}};
+  /* parallels: the wall's own (every 12% of the screen's height on a wall at radius R), then on at the same angular step */
+  const t1=.12*WALL.vh*WALL.k/WALL.R,lat=[];for(let n=-5;n<=5;n++)lat.push(Math.atan(n*t1));
+  const dl=lat[10]-lat[9];for(let p=lat[10]+dl;p<86*D;p+=dl)lat.push(p);
+  c.clearRect(0,0,W,H);c.lineWidth=1.1;
+  c.beginPath();for(const p of lat){const pts=[];for(let a=0;a<=360;a+=3)pts.push(pr(a*D,p));path(pts);}
+  c.strokeStyle='rgba(143,182,255,.08)';c.stroke();
+  /* meridians: the wall's own (every 6 degrees), thinned out toward the pole where they crowd together */
+  c.beginPath();for(let k=0;k<60;k++){const a=(3+6*k)*D,top=(k%4===0?86:k%2===0?80:70)*D,pts=[];for(let p=lat[0];p<top;p+=3*D)pts.push(pr(a,p));pts.push(pr(a,top));path(pts);}
+  c.strokeStyle='rgba(143,182,255,.09)';c.stroke();
+}
+
 /* ===================== the opening ===================== */
 let powerWait=false,powerGo=null,skipped=false;
 /* full screen as soon as the reader starts (must run inside the tap itself); quietly ignored where not allowed (e.g. iPhone) */
@@ -2346,15 +2607,24 @@ function power(){
   });
 }
 document.addEventListener('keydown',e=>{if(powerWait&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(powerGo)powerGo();}});
-async function reveal(m){
-  /* 1 · the embers come first, as the fire's flood clears */
+async function reveal(m,TT){
+  /* 1 · the embers come first */
   startEmbers();
+  if(m==='tilt'){
+    /* the camera is looking up into the dark above the fire: that dark melts into the room where the book appears,
+       the fire's embers carrying on as the room's embers */
+    $('veil').style.opacity=0;$('signtext').style.display='none';
+    domeOff();   /* the canvas grid hands over to the wall's own panels (their lines sit on the same places) */
+    const ii=$('intro');ii.style.filter='none';ii.classList.add('gone');
+    ramp(1500,e=>SFX.fire(.3*(1-e))).then(()=>{SFX.fire(0);try{TT&&TT.dispose();}catch(_){}$('torchwrap').innerHTML='';});
+  }else{
   $('intro').style.background='transparent';$('torchwrap').innerHTML='';$('veil').style.opacity=0;$('signtext').style.display='none';
   if(m)await ramp(500,e=>m.flood(1-e));
   $('intro').classList.add('gone');
+  }
   /* 2 · the science room lights up as the book appears: out of the centre, a slow five-second fade, turning once around
          (the same solid book that turns at the back cover), with motes of light circling it */
-  backdrop();$('bg').classList.add('on');
+  if(m!=='tilt')backdrop();$('bg').classList.add('on');
   const bw=$('bookwrap');stage.classList.add('on');
   const DUR=reduced?10:5000;
   const T=Math.max(22,Math.round(PW*.075)),blk=document.createElement('div');blk.className='book3d arrive';blk.style.setProperty('--t',T+'px');
@@ -2381,33 +2651,56 @@ async function reveal(m){
 async function intro(){
   backdrop();layout();
   const three=Promise.race([loadThree(),wait(8000)]);
+  /* the torch is built, and its shaders compiled, while the Start button waits: nothing has to stall once the reader taps */
+  let T=null,noTorch=false;
+  const warm=three.then(()=>{if(noTorch||reduced)return;try{if(window.THREE){T=startTorch($('torchwrap'));T.setK(0);}}catch(err){T=null;}});
   await power();
-  if(skipped||reduced){await three.catch(()=>{});return reveal(null);}
+  if(skipped||reduced){noTorch=true;await three.catch(()=>{});try{T&&T.dispose();}catch(_){}return reveal(null);}
   SFX.play('power');
-  await three;
+  await three;await warm;
   const sign=$('signtext'),veil=$('veil');sign.classList.remove('hl','out');
-  let T=null;try{if(window.THREE)T=startTorch($('torchwrap'));}catch(err){T=null;}
   if(!T){try{T=startTorch2D($('torchwrap'));}catch(err){return reveal(null);}}
   T.setK(0);T.go();
-  /* darkness first: only the sound of burning embers, slowly growing, for six seconds before the hymn begins */
-  await ramp(6000,e=>SFX.fire(.04+.56*e*e));
-  /* the hymn starts here; everything up to the fully grown fire is budgeted to its first 12 seconds:
-     0.0–3.2 the torch ignites · 3.2–6.2 it turns (speeding up, slowing down) · 6.2–8.3 the batch name · 8.3–9.6 it fades · 9.6–12.0 the fire grows */
+  /* PART 1 · the dark, six seconds before the hymn: the ember sound grows and the torch slowly catches, from a first spark to a
+     small flame. By its end the torch is 30% lit: the flame stands at 30% of its full height. Everything rises in a straight
+     line (no easing). The black veil only covers the first instant, while there is nothing yet to see. */
+  const LIT1=.3;
+  await lin(6000,u=>{T.setK(LIT1*u);veil.style.opacity=Math.max(0,1-u*20).toFixed(3);SFX.fire(.16+.5*u);});
+  veil.style.opacity=0;
   const lead=await SFX.hymn();await wait(Math.max(0,Math.min(600,lead||350)));
+  /* from here every step is timed against the hymn itself (seconds into the recording; its bars begin at 0.72, 3.51, 6.30,
+     9.10, 11.89, 14.68 ...), so the pictures land on the music even if a frame is late somewhere:
+     0–3.2 PART 2, the fire grows from 30% to full · 3.2–6.2 the torch turns · 6.2–8.3 the batch name · 8.3–9.1 it starts to fade ·
+     PART 3: 9.10–11.89 (one bar) the camera glides into the fire · 11.89–14.68 (the next bar) it tilts up to the dome */
+  const H0=performance.now(),till=sec=>Math.max(250,H0+sec*1000-performance.now());
   SFX.play('ignite');
-  await ramp(3200,e=>{T.setK(e);veil.style.opacity=1-e;SFX.fire(.6+.15*e);});
+  await lin(till(3.2),u=>{T.setK(LIT1+(1-LIT1)*u);SFX.fire(.66+.09*u);});
   SFX.play('revolve');
-  await Promise.all([T.spin(3000,.5),T.tilt(30,3000)]);
-  sign.classList.add('hl');SFX.play('chime');await wait(2100);
-  sign.classList.add('out');await wait(1300);
-  const m=morphFx();SFX.play('blaze');
-  await ramp(3100,e=>{
-    const g=Math.min(1,e/.72);T.setG(1+2.2*g*g);SFX.fire(.75+.25*e);
-    const fp=T.flamePos();if(isFinite(fp.x)&&isFinite(fp.y)){m.fx=fp.x;m.fy=fp.y;}
-    m.bloom(e,isFinite(fp.h)&&fp.h>0?fp.h:m.H*.3);
-  });
-  T.dispose();SFX.fire(0);
-  await reveal(m);
+  {const d=till(6.2);await Promise.all([T.spin(d,.5),T.tilt(30,d)]);}
+  sign.classList.add('hl');SFX.play('chime');await wait(till(8.3));
+  sign.classList.add('out');await wait(till(9.1));
+  /* the camera glides into the fire until the flame fills the whole screen... */
+  SFX.play('blaze');
+  /* Meanwhile the room is made ready behind the fire: its wall is rebuilt for the screen as it is now and turned to stand straight
+     overhead, its items brought in quickly, and the grid drawn over the whole sky (the dome). The torch scene's own dark sky is
+     then cleared away, so the lined dome is already what surrounds the fire before the camera looks up. */
+  backdrop();
+  {const t=performance.now(),n=WALL.tiles.length||1,gap=Math.min(STAG,2200/n);WALL.tiles.forEach((x,i)=>{x.tin=t+i*gap;});WALL.tEnd=t+9000;}
+  const bgEl=$('bg'),domed=domeOn(),wallOn=!WALL.phone&&!!WALL.el;
+  T.fov(wallOn?2*Math.atan(innerHeight/2/WALL.P)*180/Math.PI:40);
+  const setTilt=u=>{/* u: 0 = looking at the fire (the room overhead), 1 = looking straight at the room */
+    const left=(1-u)*90;WALL.tilt=-left;
+    if(wallOn)WALL.el.style.transform='translateZ('+WALL.P+'px) rotateX('+(WALL.rx-left).toFixed(3)+'deg) rotateY('+WALL.ry.toFixed(3)+'deg)';
+    else bgEl.style.transform='translateY('+(-(1-u)*110).toFixed(2)+'%)';
+    if(domed)domeDraw(-left);};
+  setTilt(0);bgEl.style.transition='none';bgEl.classList.add('on');$('intro').style.background='transparent';
+  await ramp(till(11.89),e=>{T.cam(e,0);T.fade(1-Math.max(0,(e-.55)/.45));T.clear(1-Math.max(0,(e-.4)/.6));SFX.fire(.75+.25*e);if(domed)domeDraw(-90);});
+  /* ...then it tilts up, a quarter turn, from looking at the fire to looking at the dome: the fire slides down out of view
+     and the room turns into place, already lined, with the fire's embers floating up into it. The fire thins away from the
+     top of the screen downward as the camera turns, so its pointed tips are never seen: only its body, then its embers. */
+  await ramp(till(14.68),e=>{T.cam(1,e);setTilt(e);T.cut(1.4-1.9*e);T.embers(Math.min(1,e*1.6));SFX.fire(1-.7*e);});
+  WALL.tilt=0;bgEl.style.transform='';bgEl.style.transition='';
+  await reveal('tilt',T);
 }
 /* ===== boot ===== */
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,wait(1500)]):Promise.resolve()).then(()=>requestAnimationFrame(()=>{intro();}));
@@ -2418,7 +2711,7 @@ async function intro(){
 /* site wrapper: update-on-start + offline copy. The book calls window.ybOnStart(button) when the reader taps Start;
    it resolves true only when it is reloading into a newer edition. */
 (function(){
-var B="20261126-1518-aabcd31", pre=null, preT=0;
+var B="20261223-0700-1570d09", pre=null, preT=0;
 try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 try{if(sessionStorage.getItem('yb-upd')===B){var s0=document.querySelector('#pwr .pwr-s');if(s0)s0.textContent='Updated to the latest version \u2713';}}catch(e){}
 function check(ms){var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort();},ms||3000);
