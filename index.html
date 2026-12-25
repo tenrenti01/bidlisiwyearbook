@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bidlisiw · PSHS-CVC Batch 2007 Yearbook</title>
-<meta name="yb-build" content="20261223-0700-1570d09">
+<meta name="yb-build" content="20261226-0215-7947635">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -583,7 +583,8 @@ ol.tac li .playbtn{font-size:.85em}
 .adv .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .adv b{margin-top:.5em;font-family:var(--f-label);font-weight:700;font-size:.62em;letter-spacing:.06em;line-height:1.25;color:var(--crimson-d)}
 .advl{text-align:center!important;font-style:italic;font-size:.85em;color:var(--ink-soft);margin:.15em 0 1.1em;padding-bottom:.6em;border-bottom:1px dotted rgba(90,67,52,.38)}
-.advs.one{justify-content:center}.advs.one .adv{flex:none}
+.advs.one{justify-content:center}
+.advs.quad{display:grid;grid-template-columns:1fr 1fr;row-gap:1.4em;padding-top:.9em}.advs.one .adv{flex:none}
 /* the inside of the back board: a blank sheet pasted down, with a thin edge of the maroon board around it */
 .pg.insideback{background:linear-gradient(#ead9b4,var(--paper) 40%,var(--paper-2));box-shadow:inset 0 6px 0 #5e0f1b,inset -6px 0 0 #5e0f1b,inset 0 -6px 0 #5e0f1b,inset 0 7px 0 rgba(227,190,101,.35),inset -7px 0 0 rgba(227,190,101,.35),inset 0 -7px 0 rgba(227,190,101,.35),inset -8px 0 18px rgba(60,20,10,.18)}   /* maroon on the three outer edges only; the spine side is plain paper */
 /* one thick board, not stacked sheets */
@@ -1526,6 +1527,7 @@ const IC={
   disc:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
   star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
   heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  code:'<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg>',
   camera:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   cake:'<svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M7 13v-3h10v3M12 10V7"/><path d="M12 3.5c-.9 1.1-.9 2.2 0 3.3.9-1.1.9-2.2 0-3.3z"/></svg>'
 };
@@ -1740,6 +1742,8 @@ function composePages(){
   add(page('txt','Credits',`<section class="blk">${blkH('pen','Bidlisiw · The Yearbook')}<div class="advs one">${credP('vincent')}</div><p class="advl">Editor-in-Chief · Animation</p><div class="advs">${credP('ahira')}${credP('eric')}</div><p class="advl">Data and content compilation</p><div class="advs">${E.advisers.map(n=>{const ln=n.trim().split(/\s+/).pop().toLowerCase(),t=(typeof TEACH!=='undefined'?TEACH:[]).find(x=>(x.last||'').toLowerCase()===ln);return `<a class="adv"${t?` data-go="t:${t.code}"`:''}><span class="ph">${t&&t.photo?`<img src="${t.photo}" alt="">`:`<span class="av">${esc(n[0])}</span>`}</span><b>${esc(n)}</b></a>`;}).join('')}</div><p class="advl">Class Advisers</p></section>
     <section class="blk">${blkH('letter','The 2007 request letter')}<p class="small">Sent 15 March 2007 to Malacañang, the DOST Secretary, the PSHS System Executive Director, Hon. Carlos M. Padilla, the Congressman, Governor and Mayor, and the PTCA President; signed by ${esc(E.letter_signed)} for the 2007 editorial board and noted by the advisers.</p></section>
     <section class="blk">${blkH('sun','Bidlisiw')}<p>The batch name means <i>a ray of light</i>: the sunburst on the cover, the gilt rays behind each name, the embers below the book.</p></section>`,true));
+  add(page('txt','Sponsors',`<section class="blk">${blkH('heart','Sponsors')}<p>This book reached you because four batchmates stood behind it. Thank you for helping Bidlisiw find its way back to all of us.</p><div class="advs quad">${['christine','rudolph','stelle','decerie'].map(credP).join('')}</div><p class="advl">Our sponsors · Batch 2007</p></section>
+    <section class="blk">${blkH('code','Made with Claude by Anthropic')}<p>Every page of this book was planned by Vincent Jan A. Nicer. He decided how each spread should look and move, from the torch catching in the dark to the candle on Bess's page, and checked every turn on phone and laptop through weeks of revisions, sending back whatever fell short.</p><p>His tool was Claude (claude.ai), the AI model made by Anthropic, which turned his directions into code, sorted the batch's details into one database and helped put the book online. The memories and the words came from the batch. Thank you, Claude, for keeping up with him.</p></section>`,true));
   add(page('txt','Colophon',`<section class="blk">${blkH('disc','How the original files were wired')}<div class="mono">Main.swf → Menu.swf → Grads.swf → one .swf per batchmate (60) · Undergrads.swf · Fac_And_Staf.swf · Credits.swf [optional] · Flash Player 8, 985 × 570</div></section>
     <section class="blk">${blkH('star','The 2007 style sheet (format.txt)')}<div class="mono">shout out: #0000FF Impact 45 bold · birthdate &amp; hometown: Kaiti 25 + Lucida Console 25 · ambitions: Kaiti 25 / Lucida Console 18 · email &amp; mobile: #000066 Kaiti 15 · name: LilyUPC 60 bold · testimonials: #0000FF Sylfaen 30 / Narkisim 22 / Levenim 14 justified</div></section>
     <section class="blk">${blkH('users','What each profile was asked for')}<ul><li>Full name, with middle name</li><li>High school nick or fancy name</li><li>Birthdate and hometown</li><li>One-liner, shout-out, pick-up line or stat</li><li>Mobile numbers, e-mail, Friendster and YM IDs</li><li>High school playlist (5 songs)</li><li>Dreams and ambitions, "posible man o hindi"</li></ul></section>
@@ -2009,8 +2013,12 @@ function teacherPages(add,chap){
 
 /* ===================== book engine: a 2D page curl that follows the finger, hard covers, a riffle for long jumps ===================== */
 const stage=$('stage'),book=$('book'),ctrl=$('ctrl'),prevB=$('prev'),nextB=$('next'),chapEl=$('chap'),cntEl=$('cnt'),tabsEl=$('tabs'),jumpEl=$('jump'),zoomwrap=$('zoomwrap'),spine=$('spine');
-let mode=null,cur=0,busy=false,pending=null,leaves=[],cast=null,PW=440,PH=630,FS=15,N=0;
+let mode=null,cur=0,busy=false,pending=null,dest=0,rush=false,leaves=[],cast=null,PW=440,PH=630,FS=15,N=0;
 const MAXC=()=>N+1;           /* position N+1 is "closed at the back": the back board has been turned (spread and phone view alike) */
+/* a press while a page is still turning never waits: the turn in flight hurries to its end (150 ms) and the next one starts at once */
+const RUSHMS=150;
+const rushT=(st,now,t)=>{if(!rush)return t;if(!st.s){st.s=now;st.t=st.l||0;}return Math.max(t,st.t+(1-st.t)*Math.min(1,(now-st.s)/RUSHMS));};
+function stepBy(d){goTo((busy?(pending!==null?pending:dest):cur)+d);}   /* count from where the book is heading, not where it was */
 const spreadIdx=()=>mode==='single'?Math.ceil(cur/2):cur;
 const toMode=(sp,m)=>m==='single'?(sp?2*sp-1:0):sp;
 const leftHTML=k=>pageHTML(2*k,'l'),rightHTML=k=>pageHTML(2*k+1,'r'),one=j=>j>=PAGES.length?backCoverHTML():pageHTML(j,j%2?'r':'l');
@@ -2052,7 +2060,7 @@ function animPeel(k,s,cy,from,to,dur,ease,arc){
   return new Promise(res=>{
     if(reduced||dur<=0){renderPeel(k,s,cy,to.x,to.y);return res();}
     const t0=performance.now();
-    const step=now=>{const t=Math.min(1,(now-t0)/(dur*1000)),e=ease(t);
+    const st={};const step=now=>{const t=rushT(st,now,Math.min(1,(now-t0)/(dur*1000))),e=ease(t);st.l=t;
       renderPeel(k,s,cy,from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e+arc*Math.sin(Math.PI*e));
       if(t<1)requestAnimationFrame(step);else res();};
     requestAnimationFrame(step);});
@@ -2068,7 +2076,7 @@ function animRigid(k,s,dur){
     const t0=performance.now();
     const done=()=>{l.classList.remove('rigid');l.style.transform='';bk.style.transformOrigin='';res();};
     if(reduced||dur<=0)return done();
-    const step=now=>{const t=Math.min(1,(now-t0)/(dur*1000)),e=easeInOut2(t),th=s>0?-180*e:-180*(1-e);
+    const st={};const step=now=>{const t=rushT(st,now,Math.min(1,(now-t0)/(dur*1000))),e=easeInOut2(t),th=s>0?-180*e:-180*(1-e);st.l=t;
       l.style.transform=`rotateY(${th.toFixed(2)}deg)`;
       fr.lastElementChild.style.background=`rgba(0,0,0,${(.35*Math.sin(Math.PI*e)).toFixed(3)})`;
       if(t<1)requestAnimationFrame(step);else done();};
@@ -2141,14 +2149,14 @@ function syncClasses(){
   book.classList.toggle('lastSpread',mode==='spread'&&cur===N);book.classList.toggle('peekOff',mode==='single'&&cur===0);stacks();
 }
 function finishTurn(done,s){restAll();refreshVis();syncClasses();updateUI();
-  if(done&&!vigilKey)sparkle(s>0);   /* no sparkles on a memorial spread */busy=false;if(pending!==null){const p=pending;pending=null;goTo(p);}}
+  if(done&&!vigilKey&&pending===null)sparkle(s>0);   /* no sparkles on a memorial spread, nor between hurried turns */busy=false;rush=false;if(pending!==null){const p=pending;pending=null;if(p===cur)updateUI();else goTo(p);}}
 /* one or many turns: every page on the way is seen turning; a long jump riffles the first few and lands with the last. 500 ms at most. */
 async function goTo(t){
   t=Math.max(0,Math.min(MAXC(),t));
   if(mode==='single'&&t===1)t=t>cur?2:0;   /* one page at a time: skip the blank left endpaper (the counter is next) */
-  if(busy){pending=t;return;}
+  if(busy){pending=t;rush=true;return;}
   if(t===cur)return;
-  busy=true;
+  busy=true;dest=t;
   /* the boards turn on their own, never inside a riffle: split the trip at the cover and at the back board */
   const stops=[];if(cur===0&&t>1)stops.push(1);if(cur>1&&t===0)stops.push(1);if(cur<N&&t===N+1)stops.push(N);if(cur===N+1&&t<N)stops.push(N);
   const legs=[...stops,t];let total=0,from=cur;for(const st of legs){total+=Math.min(12,Math.abs(st-from));from=st;}
@@ -2194,17 +2202,17 @@ async function turn(t,per){
 async function backBoardSingle(k,s,d){
   const W=stage.clientWidth||innerWidth;book.style.setProperty('--cs',Math.min(.5,(W-28)/(2*PW)).toFixed(3));
   book.classList.add('atBack','closing');book.classList.remove('closedBack');stacks();
-  await wait(reduced?0:700);
+  await wait(reduced||rush?0:700);
   await animRigid(k,s,Math.max(d,1.05));
   cur=s>0?k+1:k;rest(k);   /* settle the board where it landed before the view comes close again */
-  await wait(reduced?0:250);
+  await wait(reduced||rush?0:250);
   book.classList.remove('closing');book.classList.toggle('closedBack',s>0);if(s<0)book.classList.remove('atBack');
-  await wait(reduced?0:800);
+  await wait(reduced||rush?0:800);
 }
 /* closed at the back: a solid book, with its thickness, turns around to show its front */
 async function rotateToFront(){
   if(busy||cur!==N+1)return;
-  busy=true;SFX.play('whoosh');
+  busy=true;dest=0;SFX.play('whoosh');
   const T=Math.max(22,Math.round(PW*.075));
   const blk=document.createElement('div');blk.className='book3d';blk.style.setProperty('--t',T+'px');
   blk.innerHTML=`<div class="f-front">${coverHTML()}</div><div class="f-back">${backCoverHTML()}</div><div class="f-spine"><span>ᜊᜒᜇᜒᜎᜒᜐᜒ</span></div><div class="f-edge"></div><div class="f-top"></div><div class="f-bot"></div>`;
@@ -2213,13 +2221,13 @@ async function rotateToFront(){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   book.classList.add('hidden3d');
   const dur=2600,t0=performance.now();
-  await new Promise(res=>{const st=now=>{const u=Math.min(1,(now-t0)/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,th=180-180*e;
+  await new Promise(res=>{const rs={};const st=now=>{const u=rushT(rs,now,Math.min(1,(now-t0)/dur)),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,th=180-180*e;rs.l=u;
     blk.style.transform=`rotateY(${th.toFixed(2)}deg)`;u<1?requestAnimationFrame(st):res();};requestAnimationFrame(st);});
   cur=0;restAll();syncClasses();refreshVis();updateUI();
   book.classList.add('notrans');void book.offsetWidth;book.classList.remove('hidden3d');
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   blk.remove();book.classList.remove('notrans');
-  busy=false;SFX.play('title');if(pending!==null){const p=pending;pending=null;goTo(p);}
+  busy=false;rush=false;SFX.play('title');if(pending!==null){const p=pending;pending=null;goTo(p);}
 }
 function openPage(p){p=Math.max(0,Math.min(PAGES.length-1,p));goTo(mode==='spread'?Math.floor(p/2)+1:p+1);}
 function openPerson(id){if(PERSON_PAGE[id]!==undefined)openPage(PERSON_PAGE[id]);}
@@ -2318,7 +2326,7 @@ function updateUI(){
   jumpEl.value='';fitChap();   /* the name list always reads "Find a name"; the caption above says where you are */
   /* In memoriam: on arriving at the spread of a batchmate who has passed, the room dims, a soft bell sounds once and the page comes
      to light piece by piece (a light passes over the portrait, the ribbon settles, the candle is lit). On leaving, the room returns. */
-  const memPg=pgs.filter(k=>PAGES[k].mem),memKey=memPg.join(',');
+  const memPg=pending!==null?[]:pgs.filter(k=>PAGES[k].mem),memKey=memPg.join(',');
   if(memKey!==vigilKey){const was=vigilKey;vigilKey=memKey;if(!memKey)vigilEnd();else vigilBegin(!was,memPg.some(k=>PAGES[k].cand));}
   const isG=mode==='spread'&&pgs.length&&GRADS.includes(pgs[0]);
   /* the Graduates spread is shown at the book's normal size (no enlarging) */
@@ -2331,14 +2339,14 @@ tabsEl.innerHTML=[['Cover'],['Bidlisiw'],['Graduates'],['Profiles'],['Testimonia
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const k=CHAPTERS[+b.dataset.i][1];SFX.play('tap');if(k<0)goTo(0);else openPage(k);});
 jumpEl.innerHTML='<option value="">Find a name</option><optgroup label="Batchmates">'+sorted.map(p=>`<option value="${p.id}">${esc(first(p))} — ${esc(p.name)}</option>`).join('')+'</optgroup>'+'<optgroup label="Testimonials about…">'+sorted.filter(p=>p.testimonials&&p.testimonials.length).map(p=>`<option value="x:${p.id}">${esc(first(p))} — ${esc(p.name)} (${p.testimonials.length})</option>`).join('')+'</optgroup>'+(TEACH.length?'<optgroup label="Our Teachers">'+TEACH.map(t=>`<option value="t:${t.code}">${esc(tCall(t))} — ${esc(tName(t))}</option>`).join('')+'</optgroup>':'');
 jumpEl.addEventListener('change',e=>{if(e.target.value)openPerson(e.target.value);});
-prevB.addEventListener('click',()=>goTo(cur-1));
-$('edgePrev').addEventListener('click',()=>goTo(cur-1));$('edgeNext').addEventListener('click',()=>goTo(cur+1));
-$('edgePrev').addEventListener('click',()=>goTo(cur-1));$('edgeNext').addEventListener('click',()=>goTo(cur+1));
-nextB.addEventListener('click',()=>{if(cur===N+1)rotateToFront();else goTo(cur+1);});
+prevB.addEventListener('click',()=>stepBy(-1));
+$('edgePrev').addEventListener('click',()=>stepBy(-1));$('edgeNext').addEventListener('click',()=>stepBy(1));
+$('edgePrev').addEventListener('click',()=>stepBy(-1));$('edgeNext').addEventListener('click',()=>stepBy(1));
+nextB.addEventListener('click',()=>{if(cur===N+1)rotateToFront();else stepBy(1);});
 addEventListener('keydown',e=>{
   if(e.target.matches('select,input'))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'){if(cur===N+1)rotateToFront();else goTo(cur+1);e.preventDefault();}
-  else if(e.key==='ArrowLeft'||e.key==='PageUp'){goTo(cur-1);e.preventDefault();}
+  if(e.key==='ArrowRight'||e.key==='PageDown'){if(cur===N+1)rotateToFront();else stepBy(1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){stepBy(-1);e.preventDefault();}
   else if(e.key==='Home'){goTo(0);}else if(e.key==='End'){goTo(MAXC());}
 });
 let drag=null;
@@ -2361,8 +2369,8 @@ function tap(e){
   if(cur===0){goTo(1);return;}
   if(cur===N+1){rotateToFront();return;}
   const r=book.getBoundingClientRect(),x=e.clientX;
-  if(mode==='spread'){x>=r.left+r.width/2?goTo(cur+1):goTo(cur-1);}
-  else{if(x>r.left+r.width*.62)goTo(cur+1);else if(x<r.left+r.width*.38)goTo(cur-1);}
+  if(mode==='spread'){x>=r.left+r.width/2?stepBy(1):stepBy(-1);}
+  else{if(x>r.left+r.width*.62)stepBy(1);else if(x<r.left+r.width*.38)stepBy(-1);}
 }
 book.addEventListener('pointerdown',e=>{
   if(busy||(e.pointerType==='mouse'&&e.button!==0))return;
@@ -2378,7 +2386,7 @@ book.addEventListener('pointermove',e=>{
     if(busy||k<0||k>=leaves.length||isBoard(k)||cur===N+1){drag=null;return;}   /* boards and the closed back do not curl */
     const r=book.getBoundingClientRect();
     const back1=mode==='single'&&s<0;Object.assign(drag,{act:true,s,k,cy:(drag.y0-r.top)<PH/2?0:PH,x0:e.clientX,y0:e.clientY,base:back1?0:PW,sens:mode==='single'&&s>0?2:1});
-    busy=true;try{book.setPointerCapture(e.pointerId);}catch(_){}
+    busy=true;dest=cur;try{book.setPointerCapture(e.pointerId);}catch(_){}
     refreshVis([k]);
   }
   const ddx=e.clientX-drag.x0,ddy=e.clientY-drag.y0;
@@ -2395,7 +2403,7 @@ function endDrag(e){
   if(e.type==='pointercancel')done=p>.5;
   const to=done?{x:-PW,y:d.cy}:{x:d.base,y:d.cy};
   const dur=.14+.55*Math.abs(to.x-d.fx)/(d.base+PW);
-  if(done)SFX.play('page');
+  if(done)SFX.play('page');dest=done?cur+d.s:cur;
   animPeel(d.k,d.s,d.cy,{x:d.fx,y:d.fy},to,dur,easeOut,0).then(()=>{if(done)cur+=d.s;finishTurn(done,d.s);});
 }
 book.addEventListener('pointerup',endDrag);
@@ -2711,7 +2719,7 @@ async function intro(){
 /* site wrapper: update-on-start + offline copy. The book calls window.ybOnStart(button) when the reader taps Start;
    it resolves true only when it is reloading into a newer edition. */
 (function(){
-var B="20261223-0700-1570d09", pre=null, preT=0;
+var B="20261226-0215-7947635", pre=null, preT=0;
 try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 try{if(sessionStorage.getItem('yb-upd')===B){var s0=document.querySelector('#pwr .pwr-s');if(s0)s0.textContent='Updated to the latest version \u2713';}}catch(e){}
 function check(ms){var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort();},ms||3000);
