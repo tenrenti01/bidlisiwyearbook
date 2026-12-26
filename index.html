@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bidlisiw · PSHS-CVC Batch 2007 Yearbook</title>
-<meta name="yb-build" content="20261226-0215-7947635">
+<meta name="yb-build" content="20261226-1600-eb61c0c">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -645,6 +645,20 @@ ol.tac li .playbtn{font-size:.85em}
 .memblk{margin-top:auto;padding:.9em 0 .5em;display:flex;flex-direction:column;align-items:center;gap:.3em;text-align:center;border-top:1px solid rgba(168,123,46,.45)}
 .memblk b{font-family:var(--f-label);font-weight:700;font-size:.72em;letter-spacing:.3em;text-transform:uppercase;color:var(--crimson);margin-top:.5em}
 .memblk span{font-style:italic;color:var(--ink-soft);font-size:.95em}
+/* with the eulogy link the block draws itself a little tighter, so the candle still fits on her page */
+.memblk.hasl{padding-top:.55em;gap:.2em}.memblk.hasl .mcandle{margin-top:.5em}.memblk.hasl b{margin-top:.3em}
+.memblk .meul{display:inline-flex;align-items:center;gap:.45em;margin-top:.3em;padding:.36em 1.05em .32em;border:1px solid rgba(122,21,36,.5);border-radius:999px;background:rgba(255,248,230,.55);font-family:var(--f-label);font-weight:700;font-size:.6em;letter-spacing:.24em;text-transform:uppercase;color:var(--crimson);cursor:pointer;box-shadow:0 2px 8px rgba(90,40,20,.12);transition:background .35s ease,color .35s ease,box-shadow .35s ease}
+.memblk .meul:hover{background:var(--crimson);color:#f6ead0;box-shadow:0 4px 14px rgba(90,20,30,.3)}
+.memblk .meul svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.inb{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 15px 0 12px;border-radius:12px;border:1px solid rgba(227,190,101,.5);background:rgba(43,13,21,.8);color:var(--gilt);text-decoration:none;font-family:var(--f-label);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.inb:hover,.inb:focus-visible{transform:translateY(-1px);background:rgba(94,15,27,.9);box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 16px rgba(227,190,101,.3)}
+.inb svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inb span{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.inb b{font-weight:600;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gilt-l);white-space:nowrap}
+.inb i{font-style:normal;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(227,190,101,.62);white-space:nowrap}
+/* phones: it shares the row with "Find a name", so the controls stay as tall as before and the book keeps its size;
+   the sound button moves up beside the page arrows to make room */
+@media (max-width:700px){.inb{height:35px;padding:0 10px 0 8px;gap:6px;border-radius:10px}.inb svg{width:16px;height:16px}.inb b{font-size:9.5px;letter-spacing:.05em}.inb i{font-size:8.5px;letter-spacing:.06em}select.jump{padding:8px 6px;letter-spacing:.06em;max-width:min(15em,calc(100vw - 210px))}.navrow{column-gap:10px}.navrow .where{width:calc(100vw - 236px);min-width:0;max-width:none}body .sndwrap{bottom:calc(79px + env(safe-area-inset-bottom,0px))}}
 .mcandle{position:relative;display:block;width:2.5em;margin-top:1em}
 .mcandle svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
 .mcandle .mglow{position:absolute;left:50%;top:22%;width:5em;height:5em;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,80,.5),rgba(255,190,80,.16) 38%,rgba(255,190,80,0) 68%);animation:mglow 3.2s ease-in-out infinite}
@@ -687,6 +701,8 @@ body.vigil .vigil-in .gcap.inmem em{animation:mInEm 1.6s ease 2.5s backwards}
 body.vigil .vigil-in .gcap.inmem .mdates{animation:mInFade 1.4s ease 3.2s backwards}
 /* the candle lights itself, slowly: the wick glows (0–2.6s), a thread of smoke, then a small blue flame that grows and warms to
    gold (1.05–4.6s), its glow and the warm light on the paper; the words come last */
+body:not(.lit) .memblk .meul{opacity:0;pointer-events:none}
+body.lit .memblk .meul{animation:mInFade 1.4s ease 5.4s backwards}
 body:not(.lit) .memblk b,body:not(.lit) .memblk span,body:not(.lit) .mcandle .mglow{opacity:0;animation:none}
 body:not(.lit) .mcandle .mfl{transform:scale(0)}
 body.lit .mcandle .member{animation:mEmber 2.7s ease forwards}
@@ -725,7 +741,7 @@ body.vigil #float.on{opacity:.28}
 .pf.mem .mribbon{position:absolute;right:-8%;bottom:-12%;width:32%;height:auto;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
 .pf.mem b{opacity:1;color:#f3e7c8}
 @keyframes pfmem{0%,100%{box-shadow:0 0 0 2px #f3e7c8,0 0 0 4px rgba(19,16,18,.95),0 0 22px 6px rgba(255,214,140,.34),0 10px 24px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 2px #f3e7c8,0 0 0 4px rgba(19,16,18,.95),0 0 40px 14px rgba(255,214,140,.7),0 10px 24px rgba(0,0,0,.6)}}
-@media (prefers-reduced-motion:reduce){.pframe .mribbon,.gcap.inmem em,.gcap.inmem .mdates,.memblk b,.memblk span{opacity:1!important;animation:none!important}.mcandle .mfl{transform:none!important;animation:none!important}.mcandle .mglow{opacity:.85!important;animation:none!important}.mcandle .mmote,.mcandle .member,.mcandle .msmoke,.pframe .msweep,.pf.mem,.mcandle .mflame,.mcandle .mcore{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.memblk .meul{opacity:1!important;pointer-events:auto!important}.pframe .mribbon,.gcap.inmem em,.gcap.inmem .mdates,.memblk b,.memblk span{opacity:1!important;animation:none!important}.mcandle .mfl{transform:none!important;animation:none!important}.mcandle .mglow{opacity:.85!important;animation:none!important}.mcandle .mmote,.mcandle .member,.mcandle .msmoke,.pframe .msweep,.pf.mem,.mcandle .mflame,.mcandle .mcore{animation:none!important}}
 .fgrid a.mem{position:relative}
 .fgrid a.mem .mribbon{position:absolute;left:calc(50% + .62em);top:1.38em;width:.66em;height:auto;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}   /* at the lower right of the round photo (2.38em across) */
 .facts.pfacts{flex:none;padding-top:.2em;margin-bottom:.6em}
@@ -784,6 +800,7 @@ body.vigil #float.on{opacity:.28}
       <div class="where"><span class="ch" id="chap">Bidlisiw</span><span class="ct" id="cnt">Closed</span></div>
       <button class="nav" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <select class="jump" id="jump" aria-label="Jump to a batchmate"><option value="">Batchmate…</option></select>
+      <a class="inb" id="inputsB" href="https://inputs.pshscvc07.space/" target="_blank" rel="noopener" title="Opens the batch input site in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span><b>Write a testimonial</b><i>or update your profile</i></span></a>
     </div>
   </div>
 </main>
@@ -1562,7 +1579,7 @@ function sunSVG(cls,cx,cy,R){
     <text x="${cx}" y="${cy+R*.07}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${(R*.2).toFixed(0)}" fill="#8c1c2c">2007</text></svg>`;}
 /* In memoriam: batchmates who have passed (id: the day). Their spread carries a black ribbon, both dates and a candle that is lit
    as the reader arrives; "Now in" and the 2007 contact card are left out of it. Their floating portrait carries the ribbon too. */
-const MEMORIAL={aubrey:{died:'December 21, 2026'}};
+const MEMORIAL={aubrey:{died:'December 21, 2026',link:'https://bess.pshscvc07.space/',linkText:'Read her eulogy'}};
 const RIBBON='<svg class="mribbon" viewBox="0 0 40 60" aria-hidden="true"><path d="M10 57L26 21C30 12 26 4.5 20 4.5S10 12 14 21L30 57" fill="none" stroke="#131012" stroke-width="7.2" stroke-linejoin="round"/><path d="M10 57L26 21C30 12 26 4.5 20 4.5S10 12 14 21L30 57" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const LEAF='<svg viewBox="0 0 140 60" aria-hidden="true"><path d="M1 34.6C6 34.2 10 33.6 16.5 32.9" fill="none" stroke="#6a3814" stroke-width="2.4" stroke-linecap="round"/><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z" fill="url(#mlf1)" stroke="#5c2e0f" stroke-width=".9" stroke-opacity=".75"/><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z" fill="url(#mlf2)"/><path d="M16 33C30 15 62 5 92 8C113 10 128 20 137 30C127 38 110 47 88 50C60 53.5 30 47.5 16 33Z" fill="none" stroke="#6e3a14" stroke-width="6" stroke-opacity=".3" clip-path="url(#mlfc)"/><ellipse cx="57" cy="40" rx="6" ry="3.2" fill="#6b3510" fill-opacity=".2"/><ellipse cx="103" cy="21" rx="3.4" ry="2" fill="#6b3510" fill-opacity=".18"/><ellipse cx="82" cy="44.5" rx="2.6" ry="1.5" fill="#6b3510" fill-opacity=".22"/><path d="M26 32.6Q32 24.3 41 17.4M26 32.6Q32 39.2 41 44.6M36 32.2Q42 22.2 51 13.9M36 32.2Q42 40.3 51 46.9M46 31.8Q52 20.7 61 11.5M46 31.8Q52 40.9 61 48.3M56 31.5Q62 19.8 71 10.2M56 31.5Q62 41.0 71 48.8M66 31.1Q72 19.3 81 9.7M66 31.1Q72 40.7 81 48.5M76 30.8Q82 19.4 91 10.1M76 30.8Q82 39.9 91 47.4M86 30.5Q92 20.1 101 11.6M86 30.5Q92 38.6 101 45.3M96 30.3Q102 21.7 111 14.6M96 30.3Q102 36.8 111 42.1M106 30.1Q112 24.2 121 19.3M106 30.1Q112 34.3 121 37.8M115 30.0Q121 27.6 130 25.5M115 30.0Q121 31.5 130 32.8" fill="none" stroke="#e7bf82" stroke-width=".75" stroke-opacity=".6" stroke-linecap="round"/><path d="M16 33C52 31.6 98 29.6 136 30" fill="none" stroke="#efd19b" stroke-width="1.5" stroke-opacity=".85" stroke-linecap="round"/></svg>';
 /* the gradients and the clip the leaf uses, kept once in the page (copies of the leaf, on the page and in flight, all share them) */
@@ -1693,7 +1710,7 @@ function composePages(){
     if(p.songs.length)blocks.push(listB('music','High school playlist',p.songs.map(x=>{const y=ytFor(x);return esc(x)+' '+(y?playBtn(y.id,x):(/^(harapin|open door|not yet over)\b/.test(ytNorm(x))?'<span class="bsong">section song</span>':findBtn(x)));}),true));
     if(p.msg)blocks.push(rawB(`<div class="take"><b>Message to the batch</b>${esc(p.msg)}</div>`));
     if(p.extra)blocks.push(rawB(`<div class="chips"><span class="chip">${esc(p.extra)}</span></div>`));
-    if(mem)blocks.push(rawB(`<div class="memblk">${CANDLE}<b>Forever part of Bidlisiw</b><span>Batch 2007 remembers you, ${esc(nick[0]||first(p))}.</span></div>`));
+    if(mem)blocks.push(rawB(`<div class="memblk${mem.link?' hasl':''}">${CANDLE}<b>Forever part of Bidlisiw</b><span>Batch 2007 remembers you, ${esc(nick[0]||first(p))}.</span>${mem.link?`<a class="meul" data-url="${mem.link}" role="link">${esc(mem.linkText||'Read more')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`:''}</div>`));
     if(!mem&&(p.emails.length||p.phones.length))blocks.push(rawB(`<section class="blk">${blkH('mail','Contact card, as typed in 2007')}<div class="mono">${[...p.emails,...p.phones].map(esc).join(' · ')}</div></section>`));
     const fp=flow(blocks,esc(p.name));
     fp.forEach(h=>add(page('txt',esc(p.name),h,false,{pid:p.id,mem:mem?1:0,cand:mem&&h.includes('memblk')?1:0})));
@@ -2356,12 +2373,14 @@ function liveHit(x,y){
   if(x==null||y==null)return null;
   const show=el=>{const l=el.closest('.leaf');if(!l)return true;const k=leaves.indexOf(l),f=el.closest('.face');if(!f)return false;
     return f.classList.contains('front')?k===cur:(mode==='spread'&&k===cur-1);};
-  for(const el of document.elementsFromPoint(x,y)){const h=el.closest&&el.closest('[data-yt],[data-go],[data-ytq]');if(h&&book.contains(h)&&show(h))return h;}
+  for(const el of document.elementsFromPoint(x,y)){const h=el.closest&&el.closest('[data-yt],[data-go],[data-ytq],[data-url]');if(h&&book.contains(h)&&show(h))return h;}
   return null;}
 function tap(e){
   const hit=liveHit(e.clientX,e.clientY);if(hit)e={target:hit,clientX:e.clientX,clientY:e.clientY};
   const go=e.target.closest&&e.target.closest('[data-go]');
   if(go){SFX.play('tap');openPerson(go.dataset.go);return;}
+  const ul=e.target.closest&&e.target.closest('[data-url]');
+  if(ul){SFX.play('tap');window.open(ul.dataset.url,'_blank','noopener');return;}
   const yt=e.target.closest&&e.target.closest('[data-yt]');
   if(yt){SFX.play('tap');playSong(yt.dataset.yt,yt.dataset.label);return;}
   const yq=e.target.closest&&e.target.closest('[data-ytq]');
@@ -2719,7 +2738,7 @@ async function intro(){
 /* site wrapper: update-on-start + offline copy. The book calls window.ybOnStart(button) when the reader taps Start;
    it resolves true only when it is reloading into a newer edition. */
 (function(){
-var B="20261226-0215-7947635", pre=null, preT=0;
+var B="20261226-1600-eb61c0c", pre=null, preT=0;
 try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 try{if(sessionStorage.getItem('yb-upd')===B){var s0=document.querySelector('#pwr .pwr-s');if(s0)s0.textContent='Updated to the latest version \u2713';}}catch(e){}
 function check(ms){var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort();},ms||3000);
